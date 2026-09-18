@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { headers } from "next/headers";
@@ -96,7 +97,6 @@ export default async function BusinessPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("businessPage");
-  const sp = searchParams ? await searchParams : undefined;
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
@@ -181,19 +181,38 @@ export default async function BusinessPage({
               {t("formSubmit")}
             </Button>
           </div>
-          {sp?.ok === "1" ? (
-            <p className="mt-4 rounded-11 border border-border bg-primary/60 px-4 py-3 text-sm">
-              {t("formSuccess")}
-            </p>
-          ) : null}
-          {sp?.err === "1" ? (
-            <p className="mt-4 rounded-11 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-              {t("formError")}
-            </p>
-          ) : null}
+          <Suspense fallback={null}>
+            <SubmissionStatus searchParams={searchParams} locale={locale} />
+          </Suspense>
         </form>
       </div>
     </div>
+  );
+}
+
+async function SubmissionStatus({
+  searchParams,
+  locale,
+}: {
+  searchParams?: Promise<{ ok?: string; err?: string }>;
+  locale: Locale;
+}) {
+  const sp = await searchParams;
+  const t = await getTranslations({ locale, namespace: "businessPage" });
+
+  return (
+    <>
+      {sp?.ok === "1" ? (
+        <p className="mt-4 rounded-11 border border-border bg-primary/60 px-4 py-3 text-sm">
+          {t("formSuccess")}
+        </p>
+      ) : null}
+      {sp?.err === "1" ? (
+        <p className="mt-4 rounded-11 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {t("formError")}
+        </p>
+      ) : null}
+    </>
   );
 }
 

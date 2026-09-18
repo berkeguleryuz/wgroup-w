@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 
+import { getSession } from "@/lib/access";
 import { Link } from "@/lib/i18n/navigation";
 import { Avatar } from "@/components/app/Avatar";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
@@ -11,6 +13,32 @@ export type MarketingUser = {
   name: string;
   image?: string | null;
 };
+
+export function SessionMarketingHeader() {
+  return (
+    <Suspense
+      fallback={
+        <div aria-hidden className="pointer-events-none fixed inset-x-0 top-4 z-40 px-4 md:top-6 md:px-6">
+          <div className="mx-auto h-12 max-w-7xl animate-pulse rounded-11 border border-border/60 bg-muted md:h-[50px] motion-reduce:animate-none" />
+        </div>
+      }
+    >
+      <PersonalizedMarketingHeader />
+    </Suspense>
+  );
+}
+
+async function PersonalizedMarketingHeader() {
+  const session = await getSession();
+  const user = session
+    ? {
+        name: session.user.name || session.user.email,
+        image: session.user.image ?? null,
+      }
+    : null;
+
+  return <MarketingHeader user={user} />;
+}
 
 export function MarketingHeader({ user }: { user?: MarketingUser | null }) {
   const t = useTranslations();

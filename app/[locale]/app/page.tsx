@@ -34,8 +34,7 @@ export default async function AppHomePage({
 
   const session = await requireSession();
   const user = session.user as typeof session.user & { role?: string | null };
-  const viewer = await getViewerAudience(user.id);
-  const audience = audienceWhere(user.role, viewer);
+  const viewerPromise = getViewerAudience(user.id);
 
   const [
     t,
@@ -43,6 +42,7 @@ export default async function AppHomePage({
     tLib,
     access,
     publicCatalog,
+    viewer,
     supplementalCatalog,
     continueRaw,
   ] = await Promise.all([
@@ -51,25 +51,32 @@ export default async function AppHomePage({
     getTranslations("featuredLibrary"),
     getEffectiveAccess(user.id, user.role),
     getPublicHomeCatalog(),
-    getSupplementalHomeCatalog(user.role, viewer),
-    prisma.progress.findMany({
-      where: {
-        userId: user.id,
-        completedAt: null,
-        // Never resurface titles the viewer can no longer see (unpublished or
-        // company-only they've left).
-        episode: { title: { published: true, AND: [audience] } },
-      },
-      orderBy: { updatedAt: "desc" },
-      take: 50,
-      include: {
-        episode: {
-          include: {
-            title: { include: homeCatalogTitleInclude },
+    viewerPromise,
+    viewerPromise.then((viewer) =>
+      getSupplementalHomeCatalog(user.role, viewer),
+    ),
+    viewerPromise.then((viewer) =>
+      prisma.progress.findMany({
+        where: {
+          userId: user.id,
+          completedAt: null,
+          // Never resurface titles the viewer can no longer see (unpublished or
+          // company-only they've left).
+          episode: {
+            title: { published: true, AND: [audienceWhere(user.role, viewer)] },
           },
         },
-      },
-    }),
+        orderBy: { updatedAt: "desc" },
+        take: 50,
+        include: {
+          episode: {
+            include: {
+              title: { include: homeCatalogTitleInclude },
+            },
+          },
+        },
+      }),
+    ),
   ]);
 
   const canRender = (title: (typeof publicCatalog.series)[number]) =>

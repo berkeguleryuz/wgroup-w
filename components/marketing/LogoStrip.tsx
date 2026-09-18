@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 const companies = [
@@ -33,14 +34,31 @@ export function LogoStrip() {
       <div className="logo-strip-marquee relative mt-8 overflow-hidden pb-10">
         <div className="logo-strip-track flex shrink-0 items-center whitespace-nowrap">
           {loop.map((name, i) => (
-            <span
+            <a
               key={i}
+              href="https://clodron.com"
+              aria-label={name}
               aria-hidden={i >= companies.length}
-              className="logo-strip-item font-cormorant text-3xl font-medium text-muted-foreground md:text-4xl"
-              style={{ fontFamily: "var(--font-cormorant), serif" }}
+              tabIndex={i >= companies.length ? -1 : undefined}
+              className="logo-strip-item block shrink-0 rounded-11 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
             >
-              {name}
-            </span>
+              <Image
+                src="/brand/clodron-lockup-dark.webp"
+                alt=""
+                width={2249}
+                height={620}
+                sizes="(min-width: 768px) 160px, 128px"
+                className="block h-auto w-32 dark:hidden md:w-40"
+              />
+              <Image
+                src="/brand/clodron-lockup-light.png"
+                alt=""
+                width={2249}
+                height={620}
+                sizes="(min-width: 768px) 160px, 128px"
+                className="hidden h-auto w-32 dark:block md:w-40"
+              />
+            </a>
           ))}
         </div>
       </div>
@@ -67,11 +85,15 @@ export function LogoStrip() {
           animation: logo-strip-scroll 38s linear infinite;
         }
         .logo-strip-item {
-          padding-right: 4rem;
+          margin-right: 4rem;
+        }
+        .logo-strip-marquee:hover .logo-strip-track,
+        .logo-strip-marquee:focus-within .logo-strip-track {
+          animation-play-state: paused;
         }
         @media (min-width: 768px) {
           .logo-strip-item {
-            padding-right: 6rem;
+            margin-right: 6rem;
           }
         }
         @keyframes logo-strip-scroll {

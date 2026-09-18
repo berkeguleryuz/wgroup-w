@@ -1,8 +1,15 @@
 import Image from "next/image";
+import { cacheLife } from "next/cache";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/lib/i18n/navigation";
 import { Wordmark } from "@/components/Wordmark";
+
+async function CopyrightYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
 
 export function MarketingFooter() {
   const t = useTranslations();
@@ -42,7 +49,7 @@ export function MarketingFooter() {
         </div>
       </div>
       <div className="border-t border-border/60 px-6 py-4 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} {t("common.appName").toLowerCase()}
+        © <CopyrightYear /> {t("common.appName").toLowerCase()}
       </div>
     </footer>
   );

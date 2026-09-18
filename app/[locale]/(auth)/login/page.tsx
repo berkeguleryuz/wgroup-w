@@ -6,6 +6,7 @@ import { getSession } from "@/lib/access";
 import { localizedPath, type Locale } from "@/lib/i18n/routing";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { SignInForm } from "./SignInForm";
+import AuthLoading from "../loading";
 
 export async function generateMetadata({
   params,
@@ -25,6 +26,14 @@ export default async function LoginPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
+  return (
+    <Suspense fallback={<AuthLoading />}>
+      <LoginContent locale={locale} />
+    </Suspense>
+  );
+}
+
+async function LoginContent({ locale }: { locale: Locale }) {
   // Already signed in — the login form is pointless, go straight to the app.
   if (await getSession()) {
     redirect(localizedPath(locale, "/app"));
