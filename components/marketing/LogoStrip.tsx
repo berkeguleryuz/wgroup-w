@@ -1,26 +1,34 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-const companies = [
-  "Clodron",
-  "Clodron",
-  "Clodron",
-  "Clodron",
-  "Clodron",
-  "Clodron",
-  "Clodron",
-  "Clodron",
-  "Clodron",
-  "Clodron",
-  "Clodron",
-  "Clodron",
-  "Clodron",
-  "Clodron",
-];
+// Copies per half of the track. The second half repeats the first so the -50%
+// scroll loops without a visible seam.
+const LOGOS_PER_HALF = 14;
+
+// The brand ships one file per background; CSS picks the one for the theme.
+function ClodronLogo({ alt }: { alt: string }) {
+  const size = { width: 232, height: 64 };
+  const base = "h-14 w-auto max-w-none md:h-16";
+  return (
+    <>
+      <Image
+        src="/brands/clodron-on-light.webp"
+        alt={alt}
+        {...size}
+        className={`${base} dark:hidden`}
+      />
+      <Image
+        src="/brands/clodron-on-dark.webp"
+        alt={alt}
+        {...size}
+        className={`${base} hidden dark:block`}
+      />
+    </>
+  );
+}
 
 export function LogoStrip() {
   const t = useTranslations("logoStrip");
-
-  const loop = [...companies, ...companies];
 
   return (
     <section className="border-b border-border/60 bg-background">
@@ -32,14 +40,9 @@ export function LogoStrip() {
 
       <div className="logo-strip-marquee relative mt-8 overflow-hidden pb-10">
         <div className="logo-strip-track flex shrink-0 items-center whitespace-nowrap">
-          {loop.map((name, i) => (
-            <span
-              key={i}
-              aria-hidden={i >= companies.length}
-              className="logo-strip-item font-cormorant text-3xl font-medium text-muted-foreground md:text-4xl"
-              style={{ fontFamily: "var(--font-cormorant), serif" }}
-            >
-              {name}
+          {Array.from({ length: LOGOS_PER_HALF * 2 }, (_, i) => (
+            <span key={i} aria-hidden={i > 0} className="logo-strip-item">
+              <ClodronLogo alt={i === 0 ? "Clodron" : ""} />
             </span>
           ))}
         </div>
@@ -64,7 +67,7 @@ export function LogoStrip() {
         }
         .logo-strip-track {
           width: max-content;
-          animation: logo-strip-scroll 38s linear infinite;
+          animation: logo-strip-scroll 58s linear infinite;
         }
         .logo-strip-item {
           padding-right: 4rem;

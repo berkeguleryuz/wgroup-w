@@ -77,13 +77,7 @@ export default async function OrgCatalogPage({
                   </td>
                   <td className="px-4 py-3">{title._count.episodes}</td>
                   <td className="px-4 py-3">
-                    <span
-                      className={`rounded-11 border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] ${
-                        isHidden
-                          ? "border-red-500/30 bg-red-500/10 text-red-600"
-                          : "border-primary/40 bg-primary/15 text-foreground"
-                      }`}
-                    >
+                    <span className={isHidden ? "text-muted-foreground" : ""}>
                       {isHidden ? t("catalogHidden") : t("catalogVisible")}
                     </span>
                   </td>

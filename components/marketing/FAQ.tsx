@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/lib/i18n/navigation";
+import { MailIcon } from "@/components/marketing/FeatureIcons";
 
 export function FAQ() {
   const t = useTranslations("faq");
@@ -30,9 +31,7 @@ export function FAQ() {
                 className="group inline-flex items-center justify-between gap-4 rounded-11 border border-foreground/15 bg-background px-5 py-4 text-sm transition-colors hover:border-foreground/40 hover:bg-muted"
               >
                 <span className="flex items-center gap-3">
-                  <span className="inline-flex h-8 w-8 items-center justify-center">
-                    <MailIcon />
-                  </span>
+                  <MailIcon />
                   <span>
                     <span className="block font-medium">
                       {t("contactTitle")}
@@ -106,23 +105,5 @@ function ArrowIcon() {
         <path d="M12 5 L17 10 L12 15" />
       </svg>
     </span>
-  );
-}
-
-function MailIcon() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      className="h-4 w-4"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <rect x="3" y="5" width="14" height="11" rx="2" />
-      <path d="M3.5 6 L10 11 L16.5 6" />
-    </svg>
   );
 }

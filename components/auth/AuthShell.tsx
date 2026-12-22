@@ -20,9 +20,12 @@ export async function AuthShell({
 
   return (
     <div className="grid flex-1 md:grid-cols-[1fr_1.05fr]">
-      <aside className="relative hidden overflow-hidden bg-surface-dark text-surface-dark-foreground md:flex md:flex-col md:justify-between md:p-12 lg:p-16">
-        <GradientDotMesh patternColor="rgb(var(--white-rgb) / 0.12)" />
-        <div aria-hidden className="pointer-events-none absolute inset-0">
+      <aside className="relative hidden overflow-hidden surface-contrast bg-surface-dark text-surface-dark-foreground md:flex md:flex-col md:justify-between md:p-12 lg:p-16">
+        <GradientDotMesh patternColor="color-mix(in srgb, var(--surface-dark-foreground) 12%, transparent)" />
+        <div
+          aria-hidden
+          className="surface-contrast-rays pointer-events-none absolute inset-0"
+        >
           <LightRays
             raysOrigin="top-center"
             raysColor="var(--primary)"
@@ -49,7 +52,7 @@ export async function AuthShell({
           <h2 className="font-display text-4xl leading-[1.05] tracking-[-0.01em] md:text-5xl lg:text-6xl">
             {t("headingLine1")}
             <br />
-            <span className="text-primary">{t("headingLine2")}</span>
+            <span className="text-surface-dark-accent">{t("headingLine2")}</span>
           </h2>
           <p className="mt-6 max-w-md text-sm opacity-75 md:text-base">
             {t("description")}

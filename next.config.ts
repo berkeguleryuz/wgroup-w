@@ -40,6 +40,8 @@ const storageRemotePatterns = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  // Keeps per-link prefetching; Next.js warns when this is left unset.
+  partialPrefetching: false,
   turbopack: {
     root: path.join(__dirname),
   },

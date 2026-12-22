@@ -6,7 +6,18 @@ import { getStorage, isR2Configured } from "@/lib/storage";
 import { getStorageInventory } from "./inventory";
 import { deleteStorageObject, deleteAllOrphans } from "./actions";
 import { ConfirmButton } from "@/components/editor/ConfirmButton";
-import StatCard from "@/components/dashboard/StatCard";
+import { Figures } from "@/components/panel/Figures";
+import { PanelHeader } from "@/components/panel/PanelHeader";
+import {
+  NoResults,
+  PanelSearch,
+  readQuery,
+} from "@/components/panel/PanelSearch";
+import { PanelTable, PanelTableEmpty } from "@/components/panel/PanelTable";
+import { Status } from "@/components/panel/Status";
+import { buttonClasses } from "@/components/ui/Button";
+
+const PATH = "/app/admin/storage";
 
 function formatBytes(bytes: number) {
   if (bytes >= 1024 ** 3) return `${(bytes / 1024 ** 3).toFixed(2)} GB`;
@@ -17,17 +28,23 @@ function formatBytes(bytes: number) {
 
 export default async function AdminStoragePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: Locale }>;
+  searchParams: Promise<{ q?: string | string[] }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
   await requireRole(["admin"]);
+  const query = readQuery((await searchParams).q);
   const t = await getTranslations("admin");
 
   const configured = isR2Configured();
   const inventory = configured ? await getStorageInventory() : [];
   const orphans = inventory.filter((o) => !o.referenced);
+  const shown = inventory.filter((o) =>
+    o.key.toLowerCase().includes(query.toLowerCase()),
+  );
   const totalSize = inventory.reduce((sum, o) => sum + o.size, 0);
   const orphanSize = orphans.reduce((sum, o) => sum + o.size, 0);
   const dateLocale =
@@ -35,47 +52,11 @@ export default async function AdminStoragePage({
 
   return (
     <div className="space-y-8">
-      <header>
-        <span className="font-accent text-lg text-muted-foreground">
-          {t("kicker")}
-        </span>
-        <h1 className="mt-1 text-3xl md:text-5xl">{t("storageHeading")}</h1>
-        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-          {t("storageBody")}
-        </p>
-      </header>
-
-      {!configured ? (
-        <p className="rounded-11 border border-border/60 bg-background px-4 py-6 text-sm text-muted-foreground">
-          {t("storageNoR2")}
-        </p>
-      ) : (
-        <>
-          <section className="grid gap-4 sm:grid-cols-3">
-            <StatCard
-              label={t("storageTotal")}
-              value={inventory.length}
-              sub={formatBytes(totalSize)}
-              icon="database"
-            />
-            <StatCard
-              label={t("storageInUse")}
-              value={inventory.length - orphans.length}
-              sub={formatBytes(totalSize - orphanSize)}
-              icon="check"
-              floatDelay={0.5}
-            />
-            <StatCard
-              label={t("storageOrphans")}
-              value={orphans.length}
-              sub={formatBytes(orphanSize)}
-              icon="trash"
-              alert={orphans.length > 0}
-              floatDelay={1}
-            />
-          </section>
-
-          {orphans.length > 0 ? (
+      <PanelHeader
+        title={t("storageHeading")}
+        description={t("storageBody")}
+        action={
+          orphans.length > 0 ? (
             <form action={deleteAllOrphans}>
               <ConfirmButton
                 confirmTitle={t("storageCleanupTitle")}
@@ -84,38 +65,75 @@ export default async function AdminStoragePage({
                   size: formatBytes(orphanSize),
                 })}
                 confirmLabel={t("storageCleanup")}
-                className="rounded-11 bg-surface-dark px-5 py-2.5 text-sm font-medium text-surface-dark-foreground transition-colors hover:bg-surface-dark/90"
+                className={buttonClasses({ variant: "dark" })}
               >
                 {t("storageCleanup")} ({orphans.length})
               </ConfirmButton>
             </form>
-          ) : null}
+          ) : null
+        }
+      />
 
-          <section className="rounded-11 border border-border/60 bg-background">
-            <table className="w-full text-sm">
-              <thead className="border-b border-border/60 text-left text-xs uppercase tracking-wide text-muted-foreground">
+      {!configured ? (
+        <p className="text-muted-foreground">{t("storageNoR2")}</p>
+      ) : (
+        <>
+          <Figures
+            className="grid gap-x-12 sm:grid-cols-3"
+            items={[
+              {
+                label: t("storageTotal"),
+                value: String(inventory.length),
+                note: formatBytes(totalSize),
+              },
+              {
+                label: t("storageInUse"),
+                value: String(inventory.length - orphans.length),
+                note: formatBytes(totalSize - orphanSize),
+              },
+              {
+                label: t("storageOrphans"),
+                value: String(orphans.length),
+                note: formatBytes(orphanSize),
+              },
+            ]}
+          />
+
+          <div className="space-y-4">
+            <PanelSearch action={PATH} query={query} label={t("searchFiles")} />
+
+            <PanelTable>
+              <thead className="max-sm:hidden">
                 <tr>
-                  <th className="px-4 py-3">{t("storageColKey")}</th>
-                  <th className="px-4 py-3">{t("storageColSize")}</th>
-                  <th className="px-4 py-3">{t("storageColDate")}</th>
-                  <th className="px-4 py-3">{t("status")}</th>
-                  <th className="px-4 py-3" />
+                  <th>{t("storageColKey")}</th>
+                  <th>{t("storageColSize")}</th>
+                  <th className="max-md:hidden">{t("storageColDate")}</th>
+                  <th>{t("status")}</th>
+                  <th />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/70">
-                {inventory.length === 0 ? (
-                  <tr>
-                    <td
-                      className="px-4 py-6 text-center text-muted-foreground"
-                      colSpan={5}
-                    >
-                      {t("storageEmpty")}
-                    </td>
-                  </tr>
+              <tbody>
+                {shown.length === 0 ? (
+                  <PanelTableEmpty colSpan={5}>
+                    {query ? (
+                      <NoResults
+                        action={PATH}
+                        message={t("noResults", { query })}
+                        clearLabel={t("clearSearch")}
+                      />
+                    ) : (
+                      t("storageEmpty")
+                    )}
+                  </PanelTableEmpty>
                 ) : (
-                  inventory.map((obj) => (
-                    <tr key={obj.key}>
-                      <td className="max-w-[320px] truncate px-4 py-3 font-mono text-xs">
+                  shown.map((obj) => (
+                    // On phones the file name takes its own line, so the
+                    // delete button stays on screen.
+                    <tr
+                      key={obj.key}
+                      className="max-sm:flex max-sm:flex-wrap max-sm:items-center"
+                    >
+                      <td className="truncate font-medium max-sm:w-full max-sm:max-w-[calc(100vw-34px)] max-sm:pb-1! sm:max-w-[200px] xl:max-w-[420px]">
                         {/* Opens the object straight from R2 so an orphan can
                             be eyeballed before deleting it. */}
                         <a
@@ -130,33 +148,23 @@ export default async function AdminStoragePage({
                           {obj.key}
                         </a>
                       </td>
-                      <td className="px-4 py-3 text-muted-foreground">
+                      <td className="whitespace-nowrap text-muted-foreground max-sm:pr-0! max-sm:pt-0!">
                         {formatBytes(obj.size)}
-                        {obj.fileCount ? (
-                          <span className="ml-1 text-xs opacity-70">
-                            · {obj.fileCount}
-                          </span>
-                        ) : null}
+                        {obj.fileCount ? ` (${obj.fileCount})` : null}
                       </td>
-                      <td className="px-4 py-3 text-muted-foreground">
+                      <td className="text-muted-foreground max-md:hidden">
                         {obj.lastModified
                           ? obj.lastModified.toLocaleDateString(dateLocale)
                           : "—"}
                       </td>
-                      <td className="px-4 py-3">
-                        <span
-                          className={`rounded-11 px-2 py-1 text-xs font-medium ${
-                            obj.referenced
-                              ? "bg-primary/40 text-foreground"
-                              : "bg-muted text-muted-foreground"
-                          }`}
-                        >
+                      <td className="max-sm:pt-0!">
+                        <Status muted={!obj.referenced}>
                           {obj.referenced
                             ? t("storageInUseBadge")
                             : t("storageOrphanBadge")}
-                        </span>
+                        </Status>
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="text-right max-sm:ml-auto max-sm:pt-0!">
                         {!obj.referenced ? (
                           <form action={deleteStorageObject}>
                             <input type="hidden" name="key" value={obj.key} />
@@ -165,7 +173,7 @@ export default async function AdminStoragePage({
                                 key: obj.key,
                               })}
                               confirmLabel={t("storageDelete")}
-                              className="text-xs text-red-600 underline-offset-4 hover:underline"
+                              className="text-red-600 underline-offset-4 hover:underline dark:text-red-400"
                             >
                               {t("storageDelete")}
                             </ConfirmButton>
@@ -176,8 +184,8 @@ export default async function AdminStoragePage({
                   ))
                 )}
               </tbody>
-            </table>
-          </section>
+            </PanelTable>
+          </div>
         </>
       )}
     </div>

@@ -3,8 +3,12 @@ import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/lib/i18n/routing";
 import { Link } from "@/lib/i18n/navigation";
 import { prisma } from "@/lib/prisma";
+import { requireRole } from "@/lib/access";
 import { categoryTitle } from "@/lib/i18n/category-title";
-import StatCard from "@/components/dashboard/StatCard";
+import { Figures } from "@/components/panel/Figures";
+import { PanelHeader } from "@/components/panel/PanelHeader";
+import { Status } from "@/components/panel/Status";
+import { PANEL_SURFACE } from "@/components/panel/surface";
 
 export default async function EditorDashboardPage({
   params,
@@ -13,6 +17,7 @@ export default async function EditorDashboardPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireRole(["platform_editor", "admin"]);
   const [t, totalTitles, published, draft, totalEpisodes, recent] =
     await Promise.all([
       getTranslations("editor"),
@@ -23,7 +28,7 @@ export default async function EditorDashboardPage({
       prisma.title.findMany({
         orderBy: { updatedAt: "desc" },
         take: 6,
-        include: { category: true, episodes: { select: { id: true } } },
+        include: { category: true },
       }),
     ]);
 
@@ -32,35 +37,17 @@ export default async function EditorDashboardPage({
 
   return (
     <div className="space-y-10">
-      <header>
-        <span className="font-accent text-lg text-muted-foreground">
-          {t("kicker")}
-        </span>
-        <h1 className="mt-1 text-3xl md:text-5xl">{t("dashboard")}</h1>
-      </header>
+      <PanelHeader title={t("dashboard")} />
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label={t("statTotal")} value={totalTitles} icon="film" />
-        <StatCard
-          label={t("statPublished")}
-          value={published}
-          icon="clapper"
-          tone="dark"
-          floatDelay={0.5}
-        />
-        <StatCard
-          label={t("statDraft")}
-          value={draft}
-          icon="pencil"
-          floatDelay={1}
-        />
-        <StatCard
-          label={t("statEpisodes")}
-          value={totalEpisodes}
-          icon="reel"
-          floatDelay={1.5}
-        />
-      </section>
+      <Figures
+        className="grid gap-x-12 sm:grid-cols-2"
+        items={[
+          { label: t("statTotal"), value: String(totalTitles) },
+          { label: t("statEpisodes"), value: String(totalEpisodes) },
+          { label: t("statPublished"), value: String(published) },
+          { label: t("statDraft"), value: String(draft) },
+        ]}
+      />
 
       <section>
         <div className="mb-3 flex items-end justify-between">
@@ -72,9 +59,9 @@ export default async function EditorDashboardPage({
             {t("viewAll")}
           </Link>
         </div>
-        <div className="divide-y divide-border/70 rounded-11 border border-border/60 bg-background">
+        <div className={`${PANEL_SURFACE} divide-y divide-border text-sm`}>
           {recent.length === 0 ? (
-            <div className="p-6 text-sm text-muted-foreground">
+            <div className="p-6 text-muted-foreground">
               {t("empty")}{" "}
               <Link
                 href="/app/editor/titles/new"
@@ -89,19 +76,18 @@ export default async function EditorDashboardPage({
               <Link
                 key={item.id}
                 href={`/app/editor/titles/${item.id}`}
-                className="flex items-center justify-between gap-4 px-5 py-4 hover:bg-muted"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 px-4 py-3.5 transition-colors hover:bg-muted/60 md:grid-cols-[minmax(0,1fr)_7rem_6rem] dark:hover:bg-background/40"
               >
                 <div>
                   <p className="font-medium">{item.title}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {categoryTitle(item.category, locale)} ·{" "}
-                    {t("statEpisodes").toLowerCase()}: {item.episodes.length} ·{" "}
-                    {item.published
-                      ? t("statusPublished")
-                      : t("statusDraft")}
+                  <p className="text-muted-foreground">
+                    {categoryTitle(item.category, locale)}
                   </p>
                 </div>
-                <span className="text-xs text-muted-foreground">
+                <Status muted={!item.published}>
+                  {item.published ? t("statusPublished") : t("statusDraft")}
+                </Status>
+                <span className="text-muted-foreground max-md:hidden">
                   {item.updatedAt.toLocaleDateString(dateLocale)}
                 </span>
               </Link>

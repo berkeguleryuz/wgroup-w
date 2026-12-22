@@ -7,10 +7,10 @@ test("keeps the WebGL light layer inside the rounded hero boundary", () => {
 
   assert.match(
     source,
-    /className="pointer-events-none absolute inset-px z-0 overflow-hidden rounded-11"[\s\S]*?<LightRays/,
+    /className="[^"]*pointer-events-none absolute inset-px z-0 overflow-hidden rounded-11"[\s\S]*?<LightRays/,
   );
   assert.doesNotMatch(
     source,
-    /className="pointer-events-none absolute inset-0 z-0"[\s\S]{0,120}<LightRays/,
+    /className="[^"]*pointer-events-none absolute inset-0 z-0[^"]*"[\s\S]{0,120}<LightRays/,
   );
 });

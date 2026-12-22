@@ -22,21 +22,34 @@ const sizes: Record<Size, string> = {
   lg: "h-12 px-6 text-base",
 };
 
+/** The button look for links; `<Button>` itself for real buttons. */
+export function buttonClasses({
+  variant = "primary",
+  size = "md",
+  className,
+}: {
+  variant?: Variant;
+  size?: Size;
+  className?: string;
+} = {}) {
+  return cn(
+    "bf-hover-shine inline-flex items-center justify-center gap-2 rounded-11 font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground/30 disabled:opacity-50 disabled:pointer-events-none",
+    variants[variant],
+    sizes[size],
+    className,
+  );
+}
+
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: Variant;
   size?: Size;
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "md", ...props }, ref) => (
+  ({ className, variant, size, ...props }, ref) => (
     <button
       ref={ref}
-      className={cn(
-        "bf-hover-shine inline-flex items-center justify-center gap-2 rounded-11 font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground/30 disabled:opacity-50 disabled:pointer-events-none",
-        variants[variant],
-        sizes[size],
-        className,
-      )}
+      className={buttonClasses({ variant, size, className })}
       {...props}
     />
   ),

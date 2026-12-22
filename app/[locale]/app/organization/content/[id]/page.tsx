@@ -19,6 +19,7 @@ import {
 } from "../actions";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea, Label } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 import { AddEpisodeForm } from "@/components/editor/AddEpisodeForm";
 import { VideoUpload } from "@/components/editor/VideoUpload";
 import { ImageUpload } from "@/components/editor/ImageUpload";
@@ -244,18 +245,17 @@ export default async function OrgContentDetail({
                 <input type="hidden" name="titleId" value={title.id} />
                 <div>
                   <Label htmlFor="instructorId">{te("instructor")}</Label>
-                  <select
+                  <Select
                     id="instructorId"
                     name="instructorId"
                     required
-                    className="block rounded-11 border border-border bg-background px-3 py-2 text-sm"
                   >
                     {assignableInstructors.map((i) => (
                       <option key={i.id} value={i.id}>
                         {i.name}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
                 <div>
                   <Label htmlFor="creditRole">{te("creditRole")}</Label>
@@ -303,12 +303,12 @@ export default async function OrgContentDetail({
                     </p>
                     {/* Multi-quality pipeline status (read-only for org users) */}
                     {/\.m3u8(\?|$)/i.test(ep.videoPath) ? (
-                      <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-500">
-                        ✓ {te("transcodeReady")}
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {te("transcodeReady")}
                       </p>
                     ) : ep.transcodeJob?.status === "QUEUED" ||
                       ep.transcodeJob?.status === "PROCESSING" ? (
-                      <p className="mt-1 text-xs text-amber-600">
+                      <p className="mt-1 text-xs text-muted-foreground">
                         {te("transcodeQueued")}
                       </p>
                     ) : null}

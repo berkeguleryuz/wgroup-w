@@ -5,7 +5,7 @@ import Stripe from "stripe";
 const key = process.env.STRIPE_SECRET_KEY;
 
 export const stripe = key
-  ? new Stripe(key, { apiVersion: "2026-03-25.dahlia" })
+  ? new Stripe(key, { apiVersion: "2026-12-16.endive" })
   : (null as unknown as Stripe);
 
 // Stripe Tax must first be activated in the Stripe Dashboard (Settings → Tax),

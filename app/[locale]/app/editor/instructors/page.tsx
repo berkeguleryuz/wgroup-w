@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { localizedPath, type Locale } from "@/lib/i18n/routing";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/access";
+import { PanelHeader } from "@/components/panel/PanelHeader";
+import { PANEL_SURFACE } from "@/components/panel/surface";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea, Label } from "@/components/ui/Input";
 import { ImageUpload } from "@/components/editor/ImageUpload";
@@ -129,15 +131,10 @@ export default async function EditorInstructorsPage({
 
   return (
     <div className="space-y-8">
-      <header>
-        <span className="font-accent text-lg text-muted-foreground">
-          {t("kicker")}
-        </span>
-        <h1 className="mt-1 text-3xl md:text-5xl">{t("instructors")}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {t("instructorsBody")}
-        </p>
-      </header>
+      <PanelHeader
+        title={t("instructors")}
+        description={t("instructorsBody")}
+      />
 
       {linkError ? (
         <p className="rounded-11 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -149,7 +146,7 @@ export default async function EditorInstructorsPage({
         </p>
       ) : null}
 
-      <section className="rounded-11 border border-border/60 bg-background p-6">
+      <section className={`${PANEL_SURFACE} p-5 md:p-6`}>
         <h2 className="font-display text-2xl">{t("newInstructor")}</h2>
         <form action={createInstructor} className="mt-5 space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
@@ -184,13 +181,13 @@ export default async function EditorInstructorsPage({
         </form>
       </section>
 
-      <section className="rounded-11 border border-border/60 bg-background">
+      <section className={PANEL_SURFACE}>
         {instructors.length === 0 ? (
           <p className="p-6 text-sm text-muted-foreground">
             {t("noInstructorsYet")}
           </p>
         ) : (
-          <div className="divide-y divide-border/70">
+          <div className="divide-y divide-border">
             {instructors.map((i) => (
               <div key={i.id} className="p-5">
                 <div className="flex items-start justify-between gap-4">
@@ -240,7 +237,7 @@ export default async function EditorInstructorsPage({
                   </summary>
                   <form
                     action={updateInstructor}
-                    className="mt-3 space-y-4 rounded-11 border border-border/60 bg-muted/30 p-4"
+                    className="mt-3 space-y-4 rounded-11 border border-border bg-muted/30 p-4"
                   >
                     <input type="hidden" name="id" value={i.id} />
                     <div className="grid gap-4 md:grid-cols-2">

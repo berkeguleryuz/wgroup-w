@@ -8,6 +8,7 @@ import { requireOrgContentStudio } from "@/lib/corporate";
 import { createOrgTitle } from "./actions";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea, Label } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 
 export default async function OrgContentPage({
   params,
@@ -192,22 +193,20 @@ export default async function OrgContentPage({
           <div className="grid gap-4 md:grid-cols-2">
             <div>
               <Label htmlFor="type">{te("formType")}</Label>
-              <select
+              <Select
                 id="type"
                 name="type"
-                className="h-11 w-full rounded-11 border border-border bg-background px-3 text-sm"
                 defaultValue="SERIES"
               >
                 <option value="SERIES">{te("formTypeSeries")}</option>
                 <option value="MOVIE">{te("formTypeMovie")}</option>
-              </select>
+              </Select>
             </div>
             <div>
               <Label htmlFor="categoryId">{te("categoryLabel")}</Label>
-              <select
+              <Select
                 id="categoryId"
                 name="categoryId"
-                className="h-11 w-full rounded-11 border border-border bg-background px-3 text-sm"
                 required
               >
                 <option value="">{te("formSelectCategory")}</option>
@@ -216,7 +215,7 @@ export default async function OrgContentPage({
                     {c.parent?.title} / {c.title}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
           </div>
           {departments.length > 0 ? (

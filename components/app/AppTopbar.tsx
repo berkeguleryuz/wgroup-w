@@ -49,6 +49,9 @@ export function AppTopbar({
   const isPlayer =
     segs[0] === "app" && segs[1] === "watch" && segs.length === 4;
   const heroPage = isHome || isTitleDetail;
+  // The staff panels bring their own menu, so the bar drops the viewer links
+  // and the catalog search there.
+  const isPanel = segs[1] === "admin" || segs[1] === "editor";
 
   useEffect(() => {
     const onScroll = () => {
@@ -138,11 +141,13 @@ export function AppTopbar({
   // Theme-aware everywhere: the tokens flip with .dark, so the hero overlay
   // fades from the page background (cream in light, warm-dark in dark) instead
   // of hardcoded black — the hero top no longer starts pitch black in light.
-  const headerBg = overlay
-    ? "bg-gradient-to-b from-near-white/95 via-near-white/40 to-transparent dark:from-background/90 dark:via-background/40"
-    : transparentLight
-      ? "bg-transparent"
-      : "bg-background border-b border-border/60 shadow-[0_8px_30px_-16px_rgb(var(--shadow-rgb)/0.35)]";
+  const headerBg = isPanel
+    ? "bg-gradient-to-b from-background from-80% to-transparent"
+    : overlay
+      ? "bg-gradient-to-b from-near-white/95 via-near-white/40 to-transparent dark:from-background/90 dark:via-background/40"
+      : transparentLight
+        ? "bg-transparent"
+        : "bg-background border-b border-border/60 shadow-[0_8px_30px_-16px_rgb(var(--shadow-rgb)/0.35)]";
 
   return (
     <header
@@ -153,7 +158,9 @@ export function AppTopbar({
       <div className="flex h-16 w-full items-center gap-7 px-4 md:px-6 lg:px-8">
         <Wordmark href="/app" className="shrink-0" />
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav
+          className={`hidden items-center gap-6 ${isPanel ? "" : "lg:flex"}`}
+        >
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -172,7 +179,7 @@ export function AppTopbar({
         <form
           onSubmit={onSearch}
           role="search"
-          className="ml-auto hidden max-w-xs flex-1 md:block"
+          className={`ml-auto hidden max-w-xs flex-1 ${isPanel ? "" : "md:block"}`}
         >
           <input
             placeholder={tc("search")}
@@ -183,7 +190,9 @@ export function AppTopbar({
           />
         </form>
 
-        <div className="ml-auto flex items-center gap-3 md:ml-0">
+        <div
+          className={`ml-auto flex items-center gap-3 ${isPanel ? "" : "md:ml-0"}`}
+        >
           <ThemeToggle />
           <LocaleSwitcher />
 

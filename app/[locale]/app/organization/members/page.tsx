@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { requireOrgOwner } from "@/lib/corporate";
 import { ConfirmButton } from "@/components/editor/ConfirmButton";
 import { CopyInviteLink } from "@/components/app/CopyInviteLink";
+import { Select } from "@/components/ui/Select";
 import {
   setMemberDepartment,
   updateMemberRole,
@@ -111,15 +112,15 @@ export default async function CorporateMembersPage({
                         className="flex items-center gap-2"
                       >
                         <input type="hidden" name="memberId" value={m.id} />
-                        <select
+                        <Select
                           name="role"
                           defaultValue={m.role}
                           disabled={isSelf}
-                          className="rounded-11 border border-border bg-background px-2 py-1.5 text-xs disabled:opacity-60"
+                          size="xs"
                         >
                           <option value="member">{t("roleMember")}</option>
                           <option value="owner">{t("roleOwner")}</option>
-                        </select>
+                        </Select>
                         {!isSelf ? (
                           <button
                             type="submit"
@@ -139,10 +140,10 @@ export default async function CorporateMembersPage({
                           className="flex items-center gap-2"
                         >
                           <input type="hidden" name="memberId" value={m.id} />
-                          <select
+                          <Select
                             name="departmentId"
                             defaultValue={m.department?.id ?? ""}
-                            className="rounded-11 border border-border bg-background px-2 py-1.5 text-xs"
+                            size="xs"
                           >
                             <option value="">{t("noDepartment")}</option>
                             {departments.map((d) => (
@@ -150,7 +151,7 @@ export default async function CorporateMembersPage({
                                 {d.name}
                               </option>
                             ))}
-                          </select>
+                          </Select>
                           <button
                             type="submit"
                             className="text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"

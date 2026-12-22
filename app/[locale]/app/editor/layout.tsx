@@ -1,29 +1,45 @@
-import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
+import { Suspense, type ReactNode } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { requireRole } from "@/lib/access";
-import { PanelNav, type PanelNavItem } from "@/components/app/PanelNav";
+import type { Locale } from "@/lib/i18n/routing";
+import { getSession, userRole } from "@/lib/access";
+import { PanelNav, PanelNavSkeleton } from "@/components/app/PanelNav";
+import { PanelShell } from "@/components/panel/PanelShell";
+import { adminNavItems, editorNavItems } from "@/components/panel/nav-items";
 
-export default async function EditorLayout({ children }: { children: ReactNode }) {
-  await requireRole(["platform_editor", "admin"]);
-  const t = await getTranslations("editor");
-
-  const items: PanelNavItem[] = [
-    { href: "/app/editor", label: t("dashboard"), exact: true },
-    { href: "/app/editor/categories", label: t("categories") },
-    { href: "/app/editor/titles", label: t("titles") },
-    { href: "/app/editor/instructors", label: t("instructors") },
-  ];
+// No access check here: a layout cannot stop the page below it from rendering,
+// so every page calls requireRole itself (tests/security/page-guards.test.ts).
+export default async function EditorLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+  const t = await getTranslations("admin");
 
   return (
-    <div className="grid gap-8 md:grid-cols-[220px_1fr]">
-      <nav className="rounded-11 border border-border/60 bg-background p-4 h-fit">
-        <p className="mb-3 px-2 text-xs uppercase tracking-wide text-muted-foreground">
-          {t("kicker")}
-        </p>
-        <PanelNav items={items} />
-      </nav>
-      <section className="min-w-0">{children}</section>
-    </div>
+    <PanelShell
+      nav={
+        <Suspense fallback={<PanelNavSkeleton />}>
+          <RoleNav />
+        </Suspense>
+      }
+      viewerLabel={t("toViewer")}
+    >
+      {children}
+    </PanelShell>
   );
+}
+
+/** Admins keep their full menu on the content pages; editors get their own. */
+async function RoleNav() {
+  const isAdmin = userRole(await getSession()) === "admin";
+  const [t, items] = await Promise.all([
+    getTranslations(isAdmin ? "admin" : "editor"),
+    isAdmin ? adminNavItems() : editorNavItems(),
+  ]);
+  return <PanelNav items={items} label={t("kicker")} />;
 }

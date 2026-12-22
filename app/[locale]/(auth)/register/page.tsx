@@ -1,10 +1,9 @@
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { getSession } from "@/lib/access";
-import { localizedPath, type Locale } from "@/lib/i18n/routing";
+import type { Locale } from "@/lib/i18n/routing";
 import { AuthShell } from "@/components/auth/AuthShell";
+import { RedirectIfSignedIn } from "@/components/auth/RedirectIfSignedIn";
 import { SignUpForm } from "./SignUpForm";
 
 export async function generateMetadata({
@@ -25,11 +24,6 @@ export default async function RegisterPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // Already signed in — registration is pointless, go straight to the app.
-  if (await getSession()) {
-    redirect(localizedPath(locale, "/app"));
-  }
-
   const t = await getTranslations("register");
 
   return (
@@ -38,6 +32,10 @@ export default async function RegisterPage({
       heading={t("heading")}
       subheading={t("description")}
     >
+      {/* Already signed in — registration is pointless, go straight to the app. */}
+      <Suspense fallback={null}>
+        <RedirectIfSignedIn locale={locale} />
+      </Suspense>
       <Suspense>
         <SignUpForm />
       </Suspense>

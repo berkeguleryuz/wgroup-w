@@ -10,8 +10,11 @@ import { requireRole } from "@/lib/access";
 import { cleanupStorageRefs } from "@/lib/storage-cleanup";
 import { enqueueTranscode } from "@/lib/transcode";
 import { resolveVideoUrl } from "@/lib/storage";
+import { PANEL_SURFACE } from "@/components/panel/surface";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea, Label } from "@/components/ui/Input";
+import { DatePicker } from "@/components/ui/DatePicker";
+import { Select } from "@/components/ui/Select";
 import { AddEpisodeForm } from "@/components/editor/AddEpisodeForm";
 import { SubtitleUpload } from "@/components/editor/SubtitleUpload";
 import { VideoUpload } from "@/components/editor/VideoUpload";
@@ -433,7 +436,7 @@ export default async function EditorTitleDetail({
           >
             ← {t("titles")}
           </Link>
-          <h1 className="mt-2 text-3xl md:text-5xl">{title.title}</h1>
+          <h1 className="mt-2 text-[2rem] md:text-[2.5rem]">{title.title}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             {categoryTitle(title.category.parent ?? title.category, locale)}
             {title.category.parent ? ` / ${categoryTitle(title.category, locale)}` : null} ·{" "}
@@ -459,7 +462,7 @@ export default async function EditorTitleDetail({
         </form>
       </header>
 
-      <section className="rounded-11 border border-border/60 bg-background p-6">
+      <section className={`${PANEL_SURFACE} p-5 md:p-6`}>
         <h2 className="font-display text-2xl">{t("basicInfo")}</h2>
         <form action={updateTitle} className="mt-6 space-y-5">
           <input type="hidden" name="id" value={title.id} />
@@ -501,7 +504,7 @@ export default async function EditorTitleDetail({
         </form>
       </section>
 
-      <section className="rounded-11 border border-border/60 bg-background p-6">
+      <section className={`${PANEL_SURFACE} p-5 md:p-6`}>
         <h2 className="font-display text-2xl">{t("scheduling")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           {t("schedulingBody")}
@@ -535,10 +538,10 @@ export default async function EditorTitleDetail({
             <input type="hidden" name="id" value={title.id} />
             <div>
               <Label htmlFor="scheduledFor">{t("publishDate")}</Label>
-              <Input
+              <DatePicker
                 id="scheduledFor"
                 name="scheduledFor"
-                type="datetime-local"
+                withTime
                 required
               />
             </div>
@@ -553,7 +556,7 @@ export default async function EditorTitleDetail({
         )}
       </section>
 
-      <section className="rounded-11 border border-border/60 bg-background p-6">
+      <section className={`${PANEL_SURFACE} p-5 md:p-6`}>
         <h2 className="font-display text-2xl">{t("audience")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           {t("audienceBody")}
@@ -562,15 +565,14 @@ export default async function EditorTitleDetail({
           <input type="hidden" name="id" value={title.id} />
           <div>
             <Label htmlFor="visibility">{t("visibility")}</Label>
-            <select
+            <Select
               id="visibility"
               name="visibility"
               defaultValue={title.visibility}
-              className="block h-11 rounded-11 border border-border bg-background px-3 text-sm"
             >
               <option value="PUBLIC">{t("visibilityPublic")}</option>
               <option value="ORG_ONLY">{t("visibilityOrgOnly")}</option>
-            </select>
+            </Select>
           </div>
           <Button type="submit" variant="secondary">
             {t("saved")}
@@ -578,7 +580,7 @@ export default async function EditorTitleDetail({
         </form>
 
         {title.visibility === "ORG_ONLY" ? (
-          <div className="mt-5 border-t border-border/60 pt-5">
+          <div className="mt-5 border-t border-border pt-5">
             <p className="text-sm font-medium">{t("assignedCompanies")}</p>
             {organizations.length === 0 ? (
               <p className="mt-2 text-sm text-muted-foreground">
@@ -625,18 +627,17 @@ export default async function EditorTitleDetail({
                     <input type="hidden" name="titleId" value={title.id} />
                     <div>
                       <Label htmlFor="organizationId">{t("company")}</Label>
-                      <select
+                      <Select
                         id="organizationId"
                         name="organizationId"
                         required
-                        className="block h-11 rounded-11 border border-border bg-background px-3 text-sm"
                       >
                         {assignableOrgs.map((o) => (
                           <option key={o.id} value={o.id}>
                             {o.name}
                           </option>
                         ))}
-                      </select>
+                      </Select>
                     </div>
                     <Button type="submit" variant="secondary">
                       {t("assignCompany")}
@@ -649,7 +650,7 @@ export default async function EditorTitleDetail({
         ) : null}
       </section>
 
-      <section className="rounded-11 border border-border/60 bg-background p-6">
+      <section className={`${PANEL_SURFACE} p-5 md:p-6`}>
         <h2 className="font-display text-2xl">{t("instructors")}</h2>
         {instructors.length === 0 ? (
           <p className="mt-4 text-sm text-muted-foreground">
@@ -707,18 +708,17 @@ export default async function EditorTitleDetail({
                 <input type="hidden" name="titleId" value={title.id} />
                 <div>
                   <Label htmlFor="instructorId">{t("instructor")}</Label>
-                  <select
+                  <Select
                     id="instructorId"
                     name="instructorId"
                     required
-                    className="block rounded-11 border border-border bg-background px-3 py-2 text-sm"
                   >
                     {assignable.map((i) => (
                       <option key={i.id} value={i.id}>
                         {i.name}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </div>
                 <div>
                   <Label htmlFor="creditRole">{t("creditRole")}</Label>
@@ -737,7 +737,7 @@ export default async function EditorTitleDetail({
         )}
       </section>
 
-      <section className="rounded-11 border border-border/60 bg-background p-6">
+      <section className={`${PANEL_SURFACE} p-5 md:p-6`}>
         <h2 className="font-display text-2xl">{t("episodes")}</h2>
         {/* Auto-refresh the badges while a transcode is pending. */}
         {title.episodes.some(
@@ -747,7 +747,7 @@ export default async function EditorTitleDetail({
         ) ? (
           <TranscodeRefresh />
         ) : null}
-        <div className="mt-4 divide-y divide-border/70">
+        <div className="mt-4 divide-y divide-border">
           {title.episodes.length === 0 ? (
             <p className="py-6 text-sm text-muted-foreground">
               {t("noEpisodes")}
@@ -766,16 +766,16 @@ export default async function EditorTitleDetail({
                     </p>
                     {/* Multi-quality pipeline status */}
                     {/\.m3u8(\?|$)/i.test(ep.videoPath) ? (
-                      <p className="mt-1 text-xs text-emerald-700 dark:text-emerald-500">
-                        ✓ {t("transcodeReady")}
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {t("transcodeReady")}
                       </p>
                     ) : ep.transcodeJob?.status === "QUEUED" ||
                       ep.transcodeJob?.status === "PROCESSING" ? (
-                      <p className="mt-1 text-xs text-amber-600">
+                      <p className="mt-1 text-xs text-muted-foreground">
                         {t("transcodeQueued")}
                       </p>
                     ) : ep.transcodeJob?.status === "FAILED" ? (
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-red-600">
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
                         <span title={ep.transcodeJob.error ?? undefined}>
                           {t("transcodeFailed")}
                         </span>
@@ -784,7 +784,7 @@ export default async function EditorTitleDetail({
                           <input type="hidden" name="titleId" value={title.id} />
                           <button
                             type="submit"
-                            className="underline underline-offset-2 hover:text-red-700"
+                            className="underline underline-offset-2 hover:no-underline"
                           >
                             {t("transcodeRetry")}
                           </button>
@@ -812,7 +812,7 @@ export default async function EditorTitleDetail({
                   </summary>
                   <form
                     action={updateEpisode}
-                    className="mt-3 space-y-4 rounded-11 border border-border/60 bg-muted/30 p-4"
+                    className="mt-3 space-y-4 rounded-11 border border-border bg-muted/30 p-4"
                   >
                     <input type="hidden" name="id" value={ep.id} />
                     <input type="hidden" name="titleId" value={title.id} />
@@ -925,17 +925,17 @@ export default async function EditorTitleDetail({
                 >
                   <input type="hidden" name="titleId" value={title.id} />
                   <input type="hidden" name="episodeId" value={ep.id} />
-                  <select
+                  <Select
                     name="lang"
                     defaultValue="tr"
-                    className="rounded-md border border-border bg-background px-2 py-1 text-xs"
+                    size="xs"
                   >
                     {Object.entries(LANG_LABELS).map(([code, label]) => (
                       <option key={code} value={code}>
                         {label}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                   <SubtitleUpload name="vttPath" required />
                   <button
                     type="submit"
@@ -957,7 +957,7 @@ export default async function EditorTitleDetail({
       </section>
 
       {isAdmin ? (
-        <section className="rounded-11 border border-border/60 bg-background p-6">
+        <section className={`${PANEL_SURFACE} p-5 md:p-6`}>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="min-w-0">
               <h2 className="font-display text-2xl">{t("deleteTitle")}</h2>

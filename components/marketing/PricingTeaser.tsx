@@ -10,10 +10,13 @@ export function PricingTeaser() {
   const t = useTranslations("pricingTeaser");
 
   return (
-    <section className="relative overflow-hidden rounded-11 border-b border-black/40 bg-surface-dark text-surface-dark-foreground">
-      <GradientDotMesh patternColor="rgb(var(--white-rgb) / 0.12)" />
+    <section className="relative overflow-hidden rounded-11 surface-contrast border-b border-black/40 bg-surface-dark text-surface-dark-foreground">
+      <GradientDotMesh patternColor="color-mix(in srgb, var(--surface-dark-foreground) 12%, transparent)" />
 
-      <div aria-hidden className="pointer-events-none absolute inset-0">
+      <div
+        aria-hidden
+        className="surface-contrast-rays pointer-events-none absolute inset-0"
+      >
         <LightRays
           raysOrigin="top-center"
           raysColor="var(--primary)"
@@ -34,7 +37,7 @@ export function PricingTeaser() {
           <h2 className="mt-3 font-display text-4xl leading-[1.05] md:text-6xl">
             {t("headingLine1")}
             <br />
-            <span className="text-primary">{t("headingLine2")}</span>
+            <span className="text-surface-dark-accent">{t("headingLine2")}</span>
           </h2>
           <p className="mt-6 max-w-md text-sm opacity-75 md:text-base">
             {t("description")}
@@ -57,7 +60,7 @@ export function PricingTeaser() {
               <Button
                 size="lg"
                 variant="ghost"
-                className="border border-white/15 bg-white/5 text-surface-dark-foreground hover:bg-white/10"
+                className="border border-surface-dark-foreground/15 bg-surface-dark-foreground/5 text-surface-dark-foreground hover:bg-surface-dark-foreground/10"
               >
                 {t("ctaSales")}
               </Button>
@@ -91,7 +94,7 @@ export function PricingTeaser() {
 function HighlightRow({ children }: { children: ReactNode }) {
   return (
     <li className="flex items-center gap-3">
-      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-11 bg-primary/15 text-primary">
+      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-11 bg-surface-dark-accent/15 text-surface-dark-accent">
         <CheckIcon />
       </span>
       {children}
@@ -123,7 +126,7 @@ function PlanCard({
       className={`group relative overflow-hidden rounded-11 border p-7 transition-colors md:p-8 ${
         highlight
           ? "border-primary bg-primary text-primary-foreground"
-          : "border-white/10 bg-white/[0.04] hover:bg-white/[0.07]"
+          : "border-surface-dark-foreground/10 bg-surface-dark-foreground/[0.04] hover:bg-surface-dark-foreground/[0.07]"
       }`}
     >
       {highlight && badge ? (
@@ -148,7 +151,7 @@ function PlanCard({
       {strikePrice && savings ? (
         <div
           className={`mt-3 flex flex-wrap items-center gap-2 text-xs ${
-            highlight ? "text-primary-foreground/75" : "text-white/60"
+            highlight ? "text-primary-foreground/75" : "text-surface-dark-foreground/60"
           }`}
         >
           <span className="line-through">{strikePrice}</span>
@@ -156,7 +159,7 @@ function PlanCard({
             className={`rounded-11 border px-2 py-0.5 font-mono uppercase tracking-[0.18em] ${
               highlight
                 ? "border-primary-foreground/25 text-primary-foreground"
-                : "border-white/20 text-white/80"
+                : "border-surface-dark-foreground/20 text-surface-dark-foreground/80"
             }`}
           >
             {savings}
@@ -166,7 +169,7 @@ function PlanCard({
 
       <div
         className={`my-6 h-px w-full ${
-          highlight ? "bg-primary-foreground/15" : "bg-white/10"
+          highlight ? "bg-primary-foreground/15" : "bg-surface-dark-foreground/10"
         }`}
       />
 
@@ -174,7 +177,7 @@ function PlanCard({
         {bullets.map((b) => (
           <li key={b} className="flex items-center gap-2.5">
             <CheckIcon
-              className={highlight ? "text-primary-foreground" : "text-primary"}
+              className={highlight ? "text-primary-foreground" : "text-surface-dark-accent"}
             />
             <span className={highlight ? "opacity-90" : "opacity-80"}>{b}</span>
           </li>
