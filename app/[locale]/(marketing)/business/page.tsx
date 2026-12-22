@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { headers } from "next/headers";
@@ -86,17 +87,18 @@ async function submitLead(formData: FormData) {
   redirect(`${localizedPath(locale, "/business")}?ok=1`);
 }
 
+type LeadSearchParams = Promise<{ ok?: string; err?: string }>;
+
 export default async function BusinessPage({
   params,
   searchParams,
 }: {
   params: Promise<{ locale: Locale }>;
-  searchParams?: Promise<{ ok?: string; err?: string }>;
+  searchParams: LeadSearchParams;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("businessPage");
-  const sp = searchParams ? await searchParams : undefined;
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-16 md:py-24">
@@ -181,19 +183,33 @@ export default async function BusinessPage({
               {t("formSubmit")}
             </Button>
           </div>
-          {sp?.ok === "1" ? (
-            <p className="mt-4 rounded-11 border border-border bg-primary/60 px-4 py-3 text-sm">
-              {t("formSuccess")}
-            </p>
-          ) : null}
-          {sp?.err === "1" ? (
-            <p className="mt-4 rounded-11 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-              {t("formError")}
-            </p>
-          ) : null}
+          <Suspense fallback={null}>
+            <LeadResult searchParams={searchParams} />
+          </Suspense>
         </form>
       </div>
     </div>
+  );
+}
+
+async function LeadResult({ searchParams }: { searchParams: LeadSearchParams }) {
+  const [{ ok, err }, t] = await Promise.all([
+    searchParams,
+    getTranslations("businessPage"),
+  ]);
+  return (
+    <>
+      {ok === "1" ? (
+        <p className="mt-4 rounded-11 border border-border bg-primary/60 px-4 py-3 text-sm">
+          {t("formSuccess")}
+        </p>
+      ) : null}
+      {err === "1" ? (
+        <p className="mt-4 rounded-11 border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {t("formError")}
+        </p>
+      ) : null}
+    </>
   );
 }
 

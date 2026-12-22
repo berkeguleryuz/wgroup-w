@@ -18,6 +18,9 @@
   animation-iteration-count: infinite;
   animation-timing-function: linear;
 }
+.dark .hero-rain {
+  background: linear-gradient(to bottom, transparent, var(--hero-accent));
+}
 
 /* The fade effect keeps every slide mounted (only opacity changes), so the
    off-screen slides' decorative SVGs would otherwise keep animating forever.

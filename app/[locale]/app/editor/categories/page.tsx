@@ -2,7 +2,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import type { Locale } from "@/lib/i18n/routing";
 import { prisma } from "@/lib/prisma";
+import { requireRole } from "@/lib/access";
 import { categoryTitle } from "@/lib/i18n/category-title";
+import { PanelHeader } from "@/components/panel/PanelHeader";
+import { PanelTable } from "@/components/panel/PanelTable";
 
 export default async function EditorCategoriesPage({
   params,
@@ -11,6 +14,7 @@ export default async function EditorCategoriesPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireRole(["platform_editor", "admin"]);
   const [t, categories] = await Promise.all([
     getTranslations("editor"),
     prisma.category.findMany({
@@ -20,43 +24,33 @@ export default async function EditorCategoriesPage({
   ]);
 
   return (
-    <div className="space-y-8">
-      <header>
-        <span className="font-accent text-lg text-muted-foreground">
-          {t("kicker")}
-        </span>
-        <h1 className="mt-1 text-3xl md:text-5xl">{t("categories")}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {t("categoriesBody")}
-        </p>
-      </header>
+    <div className="space-y-6">
+      <PanelHeader title={t("categories")} description={t("categoriesBody")} />
 
-      <div className="rounded-11 border border-border/60 bg-background">
-        <table className="w-full text-sm">
-          <thead className="border-b border-border/60 text-left text-xs uppercase tracking-wide text-muted-foreground">
-            <tr>
-              <th className="px-5 py-3">{t("categories")}</th>
-              <th className="px-5 py-3">{t("typeLabel")}</th>
-              <th className="px-5 py-3">{t("parent")}</th>
-              <th className="px-5 py-3">{t("content")}</th>
+      <PanelTable>
+        <thead>
+          <tr>
+            <th>{t("categories")}</th>
+            <th>{t("typeLabel")}</th>
+            <th className="max-sm:hidden">{t("parent")}</th>
+            <th>{t("content")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {categories.map((c) => (
+            <tr key={c.id}>
+              <td className="font-medium">{categoryTitle(c, locale)}</td>
+              <td className="text-muted-foreground">{c.section}</td>
+              <td className="text-muted-foreground max-sm:hidden">
+                {c.parent ? categoryTitle(c.parent, locale) : t("parentTop")}
+              </td>
+              <td className="tabular-nums text-muted-foreground">
+                {c.titles.length}
+              </td>
             </tr>
-          </thead>
-          <tbody className="divide-y divide-border/70">
-            {categories.map((c) => (
-              <tr key={c.id}>
-                <td className="px-5 py-3 font-medium">{categoryTitle(c, locale)}</td>
-                <td className="px-5 py-3 text-muted-foreground">{c.section}</td>
-                <td className="px-5 py-3 text-muted-foreground">
-                  {c.parent ? categoryTitle(c.parent, locale) : t("parentTop")}
-                </td>
-                <td className="px-5 py-3 text-muted-foreground">
-                  {c.titles.length}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </PanelTable>
     </div>
   );
 }

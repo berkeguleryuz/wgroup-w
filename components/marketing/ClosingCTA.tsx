@@ -8,9 +8,12 @@ import GradientDotMesh from "@/components/pixel-perfect/gradient-dot-mesh";
 export function ClosingCTA() {
   const t = useTranslations("closing");
   return (
-    <section className="relative overflow-hidden rounded-11 bg-surface-dark text-surface-dark-foreground">
-      <GradientDotMesh patternColor="rgb(var(--white-rgb) / 0.12)" />
-      <div aria-hidden className="pointer-events-none absolute inset-0">
+    <section className="relative overflow-hidden rounded-11 surface-contrast bg-surface-dark text-surface-dark-foreground">
+      <GradientDotMesh patternColor="color-mix(in srgb, var(--surface-dark-foreground) 12%, transparent)" />
+      <div
+        aria-hidden
+        className="surface-contrast-rays pointer-events-none absolute inset-0"
+      >
         <LightRays
           raysOrigin="top-center"
           raysColor="var(--primary)"
@@ -42,7 +45,7 @@ export function ClosingCTA() {
             <Button
               size="lg"
               variant="ghost"
-              className="text-surface-dark-foreground hover:bg-white/10"
+              className="text-surface-dark-foreground hover:bg-surface-dark-foreground/10"
             >
               {t("ctaSecondary")}
             </Button>

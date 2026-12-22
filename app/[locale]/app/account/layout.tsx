@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
+import { Suspense, type ReactNode } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import type { Locale } from "@/lib/i18n/routing";
 import { requireSession } from "@/lib/access";
 import { prisma } from "@/lib/prisma";
 import { SettingsSidebar } from "@/components/app/SettingsSidebar";
@@ -14,9 +15,34 @@ const ROLE_KEYS: Record<string, string> = {
 
 export default async function AccountLayout({
   children,
+  params,
 }: {
   children: ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+
+  return (
+    <div className="flex gap-6">
+      <Suspense fallback={<SidebarFallback />}>
+        <AccountSidebar />
+      </Suspense>
+      <div className="min-w-0 flex-1">{children}</div>
+    </div>
+  );
+}
+
+/** Same size as the real sidebar, so the page beside it does not move. */
+function SidebarFallback() {
+  return (
+    <div className="hidden md:block md:w-64 md:shrink-0">
+      <div className="sticky top-24 h-[calc(100vh-8rem)] rounded-11 bg-surface-dark" />
+    </div>
+  );
+}
+
+async function AccountSidebar() {
   const [session, t] = await Promise.all([
     requireSession(),
     getTranslations("account"),
@@ -36,14 +62,11 @@ export default async function AccountLayout({
   }
 
   return (
-    <div className="flex gap-6">
-      <SettingsSidebar
-        userName={user.name || user.email}
-        userEmail={user.email}
-        userImage={user.image}
-        roleLabel={t(roleKey)}
-      />
-      <div className="min-w-0 flex-1">{children}</div>
-    </div>
+    <SettingsSidebar
+      userName={user.name || user.email}
+      userEmail={user.email}
+      userImage={user.image}
+      roleLabel={t(roleKey)}
+    />
   );
 }

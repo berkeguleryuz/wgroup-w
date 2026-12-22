@@ -71,7 +71,10 @@ export function VideoPlayer({
   // hls.js wipes every text track's cues on attachMedia (TimelineController
   // _cleanTracks), so <track> elements must not load before the source is
   // attached — otherwise already-parsed cues are deleted and never reload.
-  const [tracksReady, setTracksReady] = useState(false);
+  // Plain mp4/webm has no such step, so its tracks are ready from the start.
+  const isHls = HLS_RE.test(src);
+  const [attachedSrc, setAttachedSrc] = useState<string | null>(null);
+  const tracksReady = !isHls || attachedSrc === src;
   const [openMenu, setOpenMenu] = useState<"settings" | "captions" | null>(null);
   const [controlsVisible, setControlsVisible] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
@@ -88,13 +91,10 @@ export function VideoPlayer({
     let destroyed = false;
     setLevels([]);
     setCurrentLevel(-1);
-    setTracksReady(false);
 
-    const isHls = HLS_RE.test(src);
     if (!isHls) {
       // Plain mp4/webm.
       video.src = src;
-      setTracksReady(true);
       return () => {
         video.removeAttribute("src");
         video.load();
@@ -112,7 +112,7 @@ export function VideoPlayer({
         hlsRef.current = hls;
         hls.loadSource(src);
         hls.attachMedia(node);
-        hls.on(Hls.Events.MEDIA_ATTACHED, () => setTracksReady(true));
+        hls.on(Hls.Events.MEDIA_ATTACHED, () => setAttachedSrc(src));
         const syncLevels = () => {
           setLevels(
             hls.levels
@@ -129,18 +129,19 @@ export function VideoPlayer({
       } else {
         // Native HLS (Safari) — adapts quality on its own.
         node.src = src;
-        setTracksReady(true);
+        setAttachedSrc(src);
       }
     });
 
     return () => {
       destroyed = true;
+      setAttachedSrc(null);
       if (hlsRef.current) {
         hlsRef.current.destroy();
         hlsRef.current = null;
       }
     };
-  }, [src]);
+  }, [src, isHls]);
 
   // ---- Caption track modes ----
   useEffect(() => {

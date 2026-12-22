@@ -29,7 +29,10 @@ type Theme = {
   text: string;
   headlineFrom: string;
   headlineTo: string;
+  /** Text, icons and lines; darkens on the light tint used in dark theme. */
   accent: string;
+  /** Button fill and light rays; the same in both themes. */
+  fill: string;
   letter: string;
   href: string;
   mark: string;
@@ -38,12 +41,13 @@ type Theme = {
 const THEMES: Theme[] = [
   {
     name: "cream",
-    bg: "radial-gradient(120% 80% at 70% 30%, var(--cinema-800) 0%, var(--cinema-900) 55%, var(--cinema-950) 100%)",
+    bg: "radial-gradient(120% 80% at 70% 30%, var(--hero-cream-800) 0%, var(--hero-cream-900) 55%, var(--hero-cream-950) 100%)",
     text: "var(--hero-cream-text)",
-    headlineFrom: "var(--primary)",
-    headlineTo: "var(--gold-700)",
-    accent: "var(--primary)",
-    letter: "var(--primary)",
+    headlineFrom: "var(--hero-cream-accent)",
+    headlineTo: "var(--hero-cream-accent-end)",
+    accent: "var(--hero-cream-accent)",
+    fill: "var(--primary)",
+    letter: "var(--hero-cream-accent)",
     href: "/register",
     mark: "S",
   },
@@ -51,10 +55,11 @@ const THEMES: Theme[] = [
     name: "amber",
     bg: "radial-gradient(120% 80% at 30% 40%, var(--hero-amber-800) 0%, var(--hero-amber-900) 55%, var(--hero-amber-950) 100%)",
     text: "var(--hero-amber-text)",
-    headlineFrom: "var(--hero-amber)",
-    headlineTo: "var(--hero-amber-light)",
-    accent: "var(--hero-amber)",
-    letter: "var(--hero-amber)",
+    headlineFrom: "var(--hero-amber-accent)",
+    headlineTo: "var(--hero-amber-accent-end)",
+    accent: "var(--hero-amber-accent)",
+    fill: "var(--hero-amber)",
+    letter: "var(--hero-amber-accent)",
     href: "/register",
     mark: "F",
   },
@@ -62,10 +67,11 @@ const THEMES: Theme[] = [
     name: "sky",
     bg: "radial-gradient(120% 80% at 50% 30%, var(--hero-sky-800) 0%, var(--hero-sky-900) 55%, var(--hero-sky-950) 100%)",
     text: "var(--hero-sky-text)",
-    headlineFrom: "var(--hero-sky)",
-    headlineTo: "var(--hero-sky-light)",
-    accent: "var(--hero-sky)",
-    letter: "var(--hero-sky)",
+    headlineFrom: "var(--hero-sky-accent)",
+    headlineTo: "var(--hero-sky-accent-end)",
+    accent: "var(--hero-sky-accent)",
+    fill: "var(--hero-sky)",
+    letter: "var(--hero-sky-accent)",
     href: "/register",
     mark: "T",
   },
@@ -168,11 +174,12 @@ export function HeroSlider() {
       <GridOverlay />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-px z-0 overflow-hidden rounded-11"
+        data-rays-hue={theme.name === "cream" ? undefined : "keep"}
+        className="surface-contrast-rays pointer-events-none absolute inset-px z-0 overflow-hidden rounded-11"
       >
         <LightRays
           raysOrigin="top-center"
-          raysColor={theme.accent}
+          raysColor={theme.fill}
           raysSpeed={1}
           lightSpread={0.9}
           rayLength={1.4}
@@ -286,8 +293,8 @@ export function HeroSlider() {
                       size="lg"
                       variant="primary"
                       style={{
-                        background: theme.accent,
-                        borderColor: theme.accent,
+                        background: theme.fill,
+                        borderColor: theme.fill,
                         color: "var(--primary-foreground)",
                       }}
                     >
@@ -320,11 +327,11 @@ export function HeroSlider() {
                   borderColor:
                     i === active
                       ? s.theme.accent
-                      : "rgb(var(--white-rgb) / 0.15)",
+                      : "rgb(var(--hero-ink-rgb) / 0.15)",
                   background:
                     i === active
                       ? `linear-gradient(135deg, ${s.theme.headlineFrom}33, transparent)`
-                      : "rgb(var(--white-rgb) / 0.03)",
+                      : "rgb(var(--hero-ink-rgb) / 0.03)",
                   boxShadow:
                     i === active
                       ? `0 0 0 1px ${s.theme.accent}, 0 10px 40px -10px ${s.theme.accent}`
@@ -337,7 +344,7 @@ export function HeroSlider() {
                   color={
                     i === active
                       ? s.theme.accent
-                      : "rgb(var(--white-rgb) / 0.55)"
+                      : "rgb(var(--hero-ink-rgb) / 0.55)"
                   }
                   className="h-7 w-7 md:h-9 md:w-9"
                 />
@@ -448,13 +455,13 @@ function Monogram({ mark, color }: { mark: string; color: string }) {
         />
       </div>
 
-      <CornerTicks color={color} />
+      <CornerTicks />
     </div>
   );
 }
 
-function CornerTicks({ color }: { color: string }) {
-  const style = { borderColor: `${color}88` };
+function CornerTicks() {
+  const style = { borderColor: "var(--hero-line, currentColor)" };
   return (
     <>
       <span
@@ -492,7 +499,7 @@ function InfoBox({
     <div
       className="mt-6 flex gap-4 rounded-11 border p-4"
       style={{
-        borderColor: `${theme.accent}55`,
+        borderColor: "var(--hero-line, currentColor)",
         background: `linear-gradient(180deg, ${theme.accent}12 0%, ${theme.accent}06 100%)`,
       }}
     >
@@ -565,7 +572,7 @@ function ShortcutRow({ items, theme }: { items: string[]; theme: Theme }) {
         <div
           key={item}
           className="flex-1 overflow-hidden rounded-11 border text-center"
-          style={{ borderColor: `${theme.accent}55` }}
+          style={{ borderColor: "var(--hero-line, currentColor)" }}
         >
           <div
             className="flex items-center justify-center py-4"
@@ -576,7 +583,7 @@ function ShortcutRow({ items, theme }: { items: string[]; theme: Theme }) {
           <div
             className="border-t py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em]"
             style={{
-              borderColor: `${theme.accent}55`,
+              borderColor: "var(--hero-line, currentColor)",
               background: `linear-gradient(180deg, ${theme.accent}10, transparent)`,
               color: theme.accent,
             }}
@@ -633,7 +640,7 @@ function Rain() {
 function GridOverlay() {
   return (
     <GradientDotMesh
-      patternColor="rgb(var(--white-rgb) / 0.14)"
+      patternColor="rgb(var(--hero-ink-rgb) / 0.14)"
       className="z-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black_40%,transparent_100%)]"
     />
   );

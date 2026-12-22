@@ -30,6 +30,11 @@ export async function markLeadContacted(formData: FormData) {
     where: { id },
     data: { status: "contacted" },
   });
+  // The dashboard lists the same requests; stay there when it asked.
+  if (formData.get("from") === "dashboard") {
+    revalidatePath("/", "layout");
+    redirect(localizedPath(await getLocale(), "/app/admin?toast=saved"));
+  }
   await backToCompanies("saved");
 }
 

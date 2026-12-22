@@ -1,34 +1,33 @@
 import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { requireRole } from "@/lib/access";
-import { PanelNav, type PanelNavItem } from "@/components/app/PanelNav";
+import type { Locale } from "@/lib/i18n/routing";
+import { PanelNav } from "@/components/app/PanelNav";
+import { PanelShell } from "@/components/panel/PanelShell";
+import { adminNavItems } from "@/components/panel/nav-items";
 
-export default async function AdminLayout({ children }: { children: ReactNode }) {
-  await requireRole(["admin"]);
-  const t = await getTranslations("admin");
-
-  const items: PanelNavItem[] = [
-    { href: "/app/admin", label: t("dashboard"), exact: true },
-    { href: "/app/admin/users", label: t("users") },
-    { href: "/app/admin/companies", label: t("companies") },
-    { href: "/app/admin/subscribers", label: t("subscribersHeading") },
-    { href: "/app/admin/billing", label: t("billingHeading") },
-    { href: "/app/admin/storage", label: t("storageHeading") },
-    // Instructor management lives in the editor area; admins have access to
-    // it, so surface a direct shortcut here.
-    { href: "/app/editor/instructors", label: t("instructors") },
-  ];
+// No access check here: a layout cannot stop the page below it from rendering,
+// so every page calls requireRole itself (tests/security/page-guards.test.ts).
+export default async function AdminLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+  const [t, items] = await Promise.all([
+    getTranslations("admin"),
+    adminNavItems(),
+  ]);
 
   return (
-    <div className="grid gap-8 md:grid-cols-[220px_1fr]">
-      <nav className="rounded-11 border border-border/60 bg-background p-4 h-fit">
-        <p className="mb-3 px-2 text-xs uppercase tracking-wide text-muted-foreground">
-          {t("kicker")}
-        </p>
-        <PanelNav items={items} />
-      </nav>
-      <section className="min-w-0">{children}</section>
-    </div>
+    <PanelShell
+      nav={<PanelNav items={items} label={t("kicker")} />}
+      viewerLabel={t("toViewer")}
+    >
+      {children}
+    </PanelShell>
   );
 }

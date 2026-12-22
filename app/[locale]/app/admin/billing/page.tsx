@@ -3,6 +3,7 @@ import type Stripe from "stripe";
 
 import type { Locale } from "@/lib/i18n/routing";
 import { prisma } from "@/lib/prisma";
+import { requireRole } from "@/lib/access";
 import {
   stripe,
   STRIPE_AUTOMATIC_TAX,
@@ -11,8 +12,16 @@ import {
   STRIPE_PRICE_CORP_LARGE,
 } from "@/lib/stripe";
 import { createCompanyInvoice } from "./actions";
-import { Button } from "@/components/ui/Button";
+import { PanelHeader } from "@/components/panel/PanelHeader";
+import { PanelTable, PanelTableEmpty } from "@/components/panel/PanelTable";
+import { Status } from "@/components/panel/Status";
+import { PANEL_SURFACE } from "@/components/panel/surface";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Input, Label } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
+
+// Company subscription states; anything not listed has ended.
+const RUNNING = ["active", "grace", "pending"];
 
 export default async function AdminBillingPage({
   params,
@@ -21,6 +30,7 @@ export default async function AdminBillingPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireRole(["admin"]);
   const [t, companies] = await Promise.all([
     getTranslations("admin"),
     prisma.companyProfile.findMany({
@@ -47,6 +57,13 @@ export default async function AdminBillingPage({
       .map((c) => [c.stripeCustomerId as string, c.organization.name]),
   );
 
+  const statusLabels: Record<string, string> = {
+    pending: t("subStatusPending"),
+    active: t("subStatusActive"),
+    grace: t("subStatusGrace"),
+    expired: t("subStatusExpired"),
+  };
+
   const infra = [
     { label: t("billingInfraStripeKey"), on: Boolean(stripe) },
     {
@@ -59,93 +76,135 @@ export default async function AdminBillingPage({
 
   return (
     <div className="space-y-12">
-      <header>
-        <span className="font-accent text-lg text-muted-foreground">
-          {t("kicker")}
-        </span>
-        <h1 className="mt-1 text-3xl md:text-5xl">{t("billingHeading")}</h1>
-      </header>
+      <PanelHeader
+        title={t("billingHeading")}
+        action={
+          <a
+            href="#create-invoice"
+            className={buttonClasses({ variant: "dark" })}
+          >
+            {t("invoiceCreateSubmit")}
+          </a>
+        }
+      />
 
-      {/* Payment-infrastructure auto-detection */}
+      {/* Recent Stripe invoices */}
       <section>
-        <h2 className="font-display text-2xl">{t("billingInfra")}</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {infra.map((i) => (
-            <div
-              key={i.label}
-              className="rounded-11 border border-border/60 bg-background p-4"
-            >
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                {i.label}
-              </p>
-              <p
-                className={`mt-2 font-mono text-sm font-semibold ${
-                  i.on ? "text-emerald-600" : "text-red-500"
-                }`}
-              >
-                {i.on ? t("billingOn") : t("billingOff")}
-              </p>
-            </div>
-          ))}
+        <h2 className="font-display text-2xl">{t("recentInvoices")}</h2>
+        <div className="mt-4">
+          <PanelTable>
+            <thead>
+              <tr>
+                <th>{t("invoiceNumber")}</th>
+                <th>{t("companyName")}</th>
+                <th>{t("invoiceTotal")}</th>
+                <th>{t("status")}</th>
+                <th>{t("createdAt")}</th>
+                <th>{t("colAction")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {invoices.length === 0 ? (
+                <PanelTableEmpty colSpan={6}>{t("noInvoices")}</PanelTableEmpty>
+              ) : (
+                invoices.map((inv) => (
+                  <tr key={inv.id}>
+                    <td className="font-medium">
+                      {inv.number ?? inv.id}
+                    </td>
+                    <td>
+                      {companyByCustomer.get(String(inv.customer)) ??
+                        inv.customer_email ??
+                        "—"}
+                    </td>
+                    <td className="whitespace-nowrap tabular-nums">
+                      {(inv.total / 100).toLocaleString(dateLocale, {
+                        style: "currency",
+                        currency: inv.currency.toUpperCase(),
+                      })}
+                    </td>
+                    <td>
+                      <Status
+                        muted={inv.status === "void" || inv.status === "draft"}
+                      >
+                        {inv.status}
+                      </Status>
+                    </td>
+                    <td>
+                      {new Date(inv.created * 1000).toLocaleDateString(
+                        dateLocale,
+                      )}
+                    </td>
+                    <td>
+                      {inv.hosted_invoice_url ? (
+                        <a
+                          href={inv.hosted_invoice_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="underline underline-offset-4 hover:opacity-80"
+                        >
+                          {t("invoiceOpen")}
+                        </a>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </PanelTable>
         </div>
       </section>
 
       {/* Per-company payment infrastructure */}
       <section>
         <h2 className="font-display text-2xl">{t("billingCompanies")}</h2>
-        <div className="mt-4 overflow-x-auto rounded-11 border border-border/60 bg-background">
-          <table className="w-full text-sm">
-            <thead className="border-b border-border/60 text-left text-xs uppercase tracking-wide text-muted-foreground">
+        <div className="mt-4">
+          <PanelTable>
+            <thead>
               <tr>
-                <th className="px-4 py-3">{t("companyName")}</th>
-                <th className="px-4 py-3">{t("billingInfraCol")}</th>
-                <th className="px-4 py-3">{t("status")}</th>
-                <th className="px-4 py-3">{t("billingEmail")}</th>
-                <th className="px-4 py-3">{t("endsAt")}</th>
+                <th>{t("companyName")}</th>
+                <th>{t("billingInfraCol")}</th>
+                <th>{t("status")}</th>
+                <th className="max-md:hidden">{t("billingEmail")}</th>
+                <th className="max-sm:hidden">{t("endsAt")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/70">
+            <tbody>
               {companies.length === 0 ? (
-                <tr>
-                  <td
-                    className="px-4 py-6 text-center text-muted-foreground"
-                    colSpan={5}
-                  >
-                    {t("noLeads")}
-                  </td>
-                </tr>
+                <PanelTableEmpty colSpan={5}>{t("noCompanies")}</PanelTableEmpty>
               ) : (
                 companies.map((c) => {
                   const viaStripe = Boolean(c.stripeSubscriptionId);
                   return (
                     <tr key={c.organizationId}>
-                      <td className="px-4 py-3 font-medium">
+                      <td className="font-medium">
                         {c.organization.name}
-                        <p className="text-xs font-normal text-muted-foreground">
+                        <p className="font-normal text-muted-foreground">
                           {c.organization.slug}
                         </p>
                       </td>
-                      <td className="px-4 py-3">
-                        <span
-                          className={`rounded-11 border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] ${
-                            viaStripe
-                              ? "border-primary/40 bg-primary/15 text-foreground"
-                              : "border-border bg-muted text-muted-foreground"
-                          }`}
-                        >
-                          {viaStripe
-                            ? t("billingViaStripe")
-                            : t("billingViaManual")}
-                        </span>
+                      <td>
+                        {viaStripe
+                          ? t("billingViaStripe")
+                          : t("billingViaManual")}
                         {!viaStripe && c.stripeCustomerId ? (
-                          <p className="mt-1 text-[10px] text-muted-foreground">
+                          <p className="text-muted-foreground">
                             {t("billingHasStripeCustomer")}
                           </p>
                         ) : null}
                       </td>
-                      <td className="px-4 py-3">{c.subscriptionStatus}</td>
-                      <td className="px-4 py-3">{c.billingEmail}</td>
-                      <td className="px-4 py-3">
+                      <td>
+                        <Status muted={!RUNNING.includes(c.subscriptionStatus)}>
+                          {statusLabels[c.subscriptionStatus] ??
+                            c.subscriptionStatus}
+                        </Status>
+                      </td>
+                      <td className="text-muted-foreground max-md:hidden">
+                        {c.billingEmail}
+                      </td>
+                      <td className="whitespace-nowrap text-muted-foreground max-sm:hidden">
                         {c.subscriptionEndsAt
                           ? c.subscriptionEndsAt.toLocaleDateString(dateLocale)
                           : "—"}
@@ -155,27 +214,26 @@ export default async function AdminBillingPage({
                 })
               )}
             </tbody>
-          </table>
+          </PanelTable>
         </div>
       </section>
 
       {/* Manual B2B → Stripe invoice (bank transfer / card, no auto-email) */}
-      <section>
+      <section id="create-invoice" className="scroll-mt-24">
         <h2 className="font-display text-2xl">{t("billingCreateInvoice")}</h2>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           {t("billingCreateInvoiceHint")}
         </p>
         <form
           action={createCompanyInvoice}
-          className="mt-4 grid gap-4 rounded-11 border border-border/60 bg-background p-6 md:grid-cols-2"
+          className={`${PANEL_SURFACE} mt-4 grid gap-4 p-5 md:grid-cols-2 md:p-6`}
         >
           <div>
             <Label htmlFor="inv-org">{t("companyName")}</Label>
-            <select
+            <Select
               id="inv-org"
               name="organizationId"
               required
-              className="h-11 w-full rounded-11 border border-border bg-background px-3 text-sm"
             >
               <option value="">—</option>
               {companies.map((c) => (
@@ -184,7 +242,7 @@ export default async function AdminBillingPage({
                   {c.stripeSubscriptionId ? " (Stripe)" : ""}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
           <div>
             <Label htmlFor="inv-desc">{t("invoiceDescription")}</Label>
@@ -245,74 +303,22 @@ export default async function AdminBillingPage({
         </form>
       </section>
 
-      {/* Recent Stripe invoices */}
+      {/* Payment-infrastructure auto-detection */}
       <section>
-        <h2 className="font-display text-2xl">{t("recentInvoices")}</h2>
-        <div className="mt-4 overflow-x-auto rounded-11 border border-border/60 bg-background">
-          <table className="w-full text-sm">
-            <thead className="border-b border-border/60 text-left text-xs uppercase tracking-wide text-muted-foreground">
-              <tr>
-                <th className="px-4 py-3">{t("invoiceNumber")}</th>
-                <th className="px-4 py-3">{t("companyName")}</th>
-                <th className="px-4 py-3">{t("invoiceTotal")}</th>
-                <th className="px-4 py-3">{t("status")}</th>
-                <th className="px-4 py-3">{t("createdAt")}</th>
-                <th className="px-4 py-3">{t("colAction")}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border/70">
-              {invoices.length === 0 ? (
-                <tr>
-                  <td
-                    className="px-4 py-6 text-center text-muted-foreground"
-                    colSpan={6}
-                  >
-                    {t("noInvoices")}
-                  </td>
-                </tr>
-              ) : (
-                invoices.map((inv) => (
-                  <tr key={inv.id}>
-                    <td className="px-4 py-3 font-mono text-xs">
-                      {inv.number ?? inv.id}
-                    </td>
-                    <td className="px-4 py-3">
-                      {companyByCustomer.get(String(inv.customer)) ??
-                        inv.customer_email ??
-                        "—"}
-                    </td>
-                    <td className="px-4 py-3 font-mono">
-                      {(inv.total / 100).toLocaleString(dateLocale, {
-                        style: "currency",
-                        currency: inv.currency.toUpperCase(),
-                      })}
-                    </td>
-                    <td className="px-4 py-3">{inv.status}</td>
-                    <td className="px-4 py-3">
-                      {new Date(inv.created * 1000).toLocaleDateString(
-                        dateLocale,
-                      )}
-                    </td>
-                    <td className="px-4 py-3">
-                      {inv.hosted_invoice_url ? (
-                        <a
-                          href={inv.hosted_invoice_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-sm underline underline-offset-2 hover:opacity-80"
-                        >
-                          {t("invoiceOpen")}
-                        </a>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+        <h2 className="font-display text-2xl">{t("billingInfra")}</h2>
+        <ul className="mt-3 grid gap-x-12 md:grid-cols-2">
+          {infra.map((i) => (
+            <li
+              key={i.label}
+              className="flex items-center justify-between gap-6 border-b border-border py-3"
+            >
+              {i.label}
+              <Status muted={!i.on}>
+                {i.on ? t("billingOn") : t("billingOff")}
+              </Status>
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

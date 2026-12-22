@@ -11,6 +11,7 @@
   --primary-foreground: #100d08;
   --surface-dark: #100d08;
   --surface-dark-foreground: #fbf7f6;
+  --surface-dark-accent: var(--primary);
   --muted: #f1ebe7;
   --muted-foreground: #5b534a;
   --border: #e6dccc;
@@ -26,19 +27,31 @@
   --cinema-600: #5b4630;
   --gold-700: #c9a86a;
   --gold-600: #d9c08a;
+  --gold-900: #80601f;
+  --gold-complement: #104cc0;
+  --hero-ink-rgb: var(--white-rgb);
+  --hero-cream-950: var(--cinema-950);
+  --hero-cream-900: var(--cinema-900);
+  --hero-cream-800: var(--cinema-800);
   --hero-cream-text: #f3e9d0;
+  --hero-cream-accent: var(--primary);
+  --hero-cream-accent-end: var(--gold-700);
   --hero-amber-950: #090604;
   --hero-amber-900: #1a0f08;
   --hero-amber-800: #3a2010;
   --hero-amber-text: #ffe0b7;
   --hero-amber: #eaa742;
   --hero-amber-light: #ffca79;
+  --hero-amber-accent: var(--hero-amber);
+  --hero-amber-accent-end: var(--hero-amber-light);
   --hero-sky-950: #050a10;
   --hero-sky-900: #0a1420;
   --hero-sky-800: #0f2236;
   --hero-sky-text: #d6e8ff;
   --hero-sky: #8ec9ff;
   --hero-sky-light: #c6e5ff;
+  --hero-sky-accent: var(--hero-sky);
+  --hero-sky-accent-end: var(--hero-sky-light);
   --feature-art-white: #ffffff;
   --feature-cyan-bg: #d4f1f4;
   --feature-cyan-bg-soft: #e8f9fb;
@@ -97,10 +110,70 @@
   --cinema-800: #242424;
   --cinema-700: #303030;
   --cinema-600: #424242;
-  --hero-amber-950: #111111;
-  --hero-amber-900: #171717;
-  --hero-amber-800: #242424;
   --shadow-rgb: 0 0 0;
+}
+
+/* Opt-in inverse for a `bg-surface-dark` section: still dark in the light
+   theme, but white with dark text in the dark theme. Scoped to the section, so
+   the always-dark surfaces above are unaffected. Children must take their
+   colors from the surface-dark tokens rather than literal white. */
+.dark .surface-contrast {
+  --surface-dark: var(--near-white);
+  --surface-dark-foreground: var(--primary-foreground);
+  --surface-dark-accent: var(--gold-900);
+  --foreground: var(--primary-foreground);
+}
+
+/* The hero does the same in the dark theme, but every slide keeps its own hue
+   as a light tint: cream, amber and sky. */
+.dark .hero-slider {
+  --hero-ink-rgb: var(--black-rgb);
+  --hero-line: color-mix(in srgb, var(--hero-accent) 45%, transparent);
+  --hero-cream-950: #f3e7cc;
+  --hero-cream-900: #faf4e6;
+  --hero-cream-800: #fffdf8;
+  --hero-cream-text: #3a2e1a;
+  --hero-cream-accent: #80601f;
+  --hero-cream-accent-end: #a47f34;
+  --hero-amber-950: #fcdcaa;
+  --hero-amber-900: #feedd2;
+  --hero-amber-800: #fff9ef;
+  --hero-amber-text: #472a0a;
+  --hero-amber-accent: #8f5200;
+  --hero-amber-accent-end: #c47716;
+  --hero-sky-950: #c6e1fb;
+  --hero-sky-900: #e0effe;
+  --hero-sky-800: #f7fbff;
+  --hero-sky-text: #10304e;
+  --hero-sky-accent: #175f9b;
+  --hero-sky-accent-end: #3485c6;
+}
+
+/* <LightRays> only adds light, which turns to grey haze on a white surface.
+   Inverting it and laying it over the surface with multiply gives soft beams
+   instead. The brand beige is too pale to keep its warmth through that, so the
+   light is first filtered by the complement of gold; the saturated slides only
+   need their hue rotated back. `isolate` keeps the beams behind the text. */
+.dark .surface-contrast-rays {
+  isolation: isolate;
+  background: rgb(var(--black-rgb));
+  filter: invert(1);
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+.dark .surface-contrast-rays::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4; /* above the canvas, which sits at z-3 */
+  background: var(--gold-complement);
+  mix-blend-mode: multiply;
+}
+.dark .surface-contrast-rays[data-rays-hue="keep"] {
+  filter: invert(1) hue-rotate(180deg) saturate(1.8);
+}
+.dark .surface-contrast-rays[data-rays-hue="keep"]::after {
+  content: none;
 }
 
 @theme inline {
@@ -110,6 +183,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-surface-dark: var(--surface-dark);
   --color-surface-dark-foreground: var(--surface-dark-foreground);
+  --color-surface-dark-accent: var(--surface-dark-accent);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -342,69 +416,6 @@ select:not(:disabled) {
   }
 }
 
-/* Marketing feature-grid icon micro-animations. Subtle, looping, and disabled
-   for users who prefer reduced motion (icons then render in their rest state). */
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes bf-bob {
-    0%,
-    100% {
-      transform: translateY(0.5px);
-    }
-    50% {
-      transform: translateY(-1.6px);
-    }
-  }
-  @keyframes bf-pulse {
-    0%,
-    100% {
-      opacity: 0.3;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-  @keyframes bf-grow {
-    0%,
-    100% {
-      transform: scaleY(0.5);
-    }
-    50% {
-      transform: scaleY(1);
-    }
-  }
-  @keyframes bf-sweep {
-    0% {
-      stroke-dashoffset: var(--bf-len, 40);
-    }
-    40% {
-      stroke-dashoffset: 0;
-    }
-    72% {
-      stroke-dashoffset: 0;
-    }
-    100% {
-      stroke-dashoffset: var(--bf-len, 40);
-    }
-  }
-
-  .bf-bob {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: bf-bob 2.8s ease-in-out infinite;
-  }
-  .bf-pulse {
-    animation: bf-pulse 2.6s ease-in-out infinite;
-  }
-  .bf-grow {
-    transform-box: fill-box;
-    transform-origin: bottom;
-    animation: bf-grow 2.4s ease-in-out infinite;
-  }
-  .bf-sweep {
-    stroke-dasharray: var(--bf-len, 40);
-    animation: bf-sweep 3.2s ease-in-out infinite;
-  }
-}
 /* Theme-toggle "contrast orb" (see ThemeToggleIcon.tsx). A half-filled disc
    and a satellite dot spin 180° inside a fixed ring when the theme flips; the
    disc breathes slightly mid-flip. Single `currentColor` tone. Transitions run

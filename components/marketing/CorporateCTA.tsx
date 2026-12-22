@@ -68,10 +68,10 @@ export function CorporateCTA() {
           {features.map((f) => (
             <div
               key={f.title}
-              className="flex flex-col bg-muted/60 p-7 transition-colors hover:bg-muted md:p-8"
+              className="group flex flex-col bg-muted/60 p-7 transition-colors hover:bg-muted md:p-8"
             >
               <f.Icon />
-              <h3 className="mt-8 font-display text-xl leading-snug md:text-2xl">
+              <h3 className="mt-6 font-display text-xl leading-snug md:text-2xl">
                 {f.title}
               </h3>
               <p className="mt-3 text-sm text-muted-foreground md:text-[15px]">

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/lib/i18n/navigation";
+import { CopyrightYear } from "@/components/CopyrightYear";
 import { Wordmark } from "@/components/Wordmark";
 
 export function MarketingFooter() {
@@ -42,7 +43,7 @@ export function MarketingFooter() {
         </div>
       </div>
       <div className="border-t border-border/60 px-6 py-4 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} {t("common.appName").toLowerCase()}
+        © <CopyrightYear /> {t("common.appName").toLowerCase()}
       </div>
     </footer>
   );

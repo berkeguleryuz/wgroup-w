@@ -5,8 +5,11 @@ import { updateTag } from "next/cache";
 import { localizedPath, type Locale } from "@/lib/i18n/routing";
 import { prisma } from "@/lib/prisma";
 import { requireRole } from "@/lib/access";
+import { PanelHeader } from "@/components/panel/PanelHeader";
+import { PANEL_SURFACE } from "@/components/panel/surface";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea, Label } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
 import { slugify } from "@/lib/utils";
 import { TitleType } from "@prisma/client";
 import {
@@ -64,16 +67,11 @@ export default async function NewTitlePage({
 
   return (
     <div className="space-y-8">
-      <header>
-        <span className="font-accent text-lg text-muted-foreground">
-          {t("kicker")}
-        </span>
-        <h1 className="mt-1 text-3xl md:text-5xl">{t("newTitle")}</h1>
-      </header>
+      <PanelHeader title={t("newTitle")} />
 
       <form
         action={createTitle}
-        className="space-y-5 rounded-11 border border-border/60 bg-background p-6"
+        className={`${PANEL_SURFACE} space-y-5 p-5 md:p-6`}
       >
         <div>
           <Label htmlFor="title">{t("formTitle")}</Label>
@@ -86,22 +84,20 @@ export default async function NewTitlePage({
         <div className="grid gap-4 md:grid-cols-2">
           <div>
             <Label htmlFor="type">{t("formType")}</Label>
-            <select
+            <Select
               id="type"
               name="type"
-              className="h-11 w-full rounded-11 border border-border bg-background px-3 text-sm"
               defaultValue="SERIES"
             >
               <option value="SERIES">{t("formTypeSeries")}</option>
               <option value="MOVIE">{t("formTypeMovie")}</option>
-            </select>
+            </Select>
           </div>
           <div>
             <Label htmlFor="categoryId">{t("categoryLabel")}</Label>
-            <select
+            <Select
               id="categoryId"
               name="categoryId"
-              className="h-11 w-full rounded-11 border border-border bg-background px-3 text-sm"
               required
             >
               <option value="">{t("formSelectCategory")}</option>
@@ -110,7 +106,7 @@ export default async function NewTitlePage({
                   {c.parent?.title} / {c.title}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
         </div>
         <Button type="submit" variant="dark" size="lg">
