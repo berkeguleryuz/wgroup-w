@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Busyflix",
+    "appName": "BusyFlix",
     "getStarted": "Loslegen",
     "goToApp": "Zur App",
     "login": "Anmelden",
@@ -123,7 +123,7 @@
   },
   "featuredLibrary": {
     "sectionTag": "Empfohlen",
-    "heading": "Jetzt auf Busyflix.",
+    "heading": "Jetzt auf BusyFlix.",
     "seeFull": "Ganze Bibliothek ansehen →",
     "empty": "Die Bibliothek wird vorbereitet. Empfohlene Titel erscheinen in Kürze.",
     "series": "Serie",
@@ -161,7 +161,7 @@
   },
   "corporateCTA": {
     "sectionTag": "Für Teams",
-    "tagline": "Für Unternehmen · Busyflix",
+    "tagline": "Für Unternehmen · <brand>BusyFlix</brand>",
     "headingLine1": "Schule dein Team",
     "headingLine2": "an einem Tag.",
     "description": "Seat-basiertes Pricing, Sammeleinladungen und unternehmensweite Nutzungsreports. Ein Dashboard, eine Rechnung, null Kursverwaltung.",
@@ -188,7 +188,7 @@
     "q2": "Was ist der Unterschied zwischen dem Privatplan und den Businessplänen?",
     "a2": "Privat ist Self-Service mit einem Sitzplatz. Business wird pro Sitzplatz angeboten; der Firmen-Admin lädt Mitarbeitende ein und trackt Nutzung im Dashboard.",
     "q3": "Wer produziert die Inhalte?",
-    "a3": "Alle Inhalte werden vom Busyflix-Redaktionsteam produziert, zusammen mit Fachexpert:innen als Hosts.",
+    "a3": "Alle Inhalte werden vom BusyFlix-Redaktionsteam produziert, zusammen mit Fachexpert:innen als Hosts.",
     "q4": "In welcher Qualität wird gestreamt?",
     "a4": "Alle Titel streamen in hoher Qualität auf Desktop und Mobile, mit automatischer Anpassung an deine Verbindung.",
     "q5": "Kann ich vor dem Abo testen?",
@@ -198,7 +198,7 @@
     "kicker": "Deine nächste Folge startet heute Abend.",
     "headingLine1": "Drück Play",
     "headingLine2": "auf deine Karriere.",
-    "description": "Tritt heute Busyflix bei. Sieben Tage Vorschau auf jeden Titel. Jederzeit kündbar. Dauerhaft wachsen.",
+    "description": "Tritt heute BusyFlix bei. Sieben Tage Vorschau auf jeden Titel. Jederzeit kündbar. Dauerhaft wachsen.",
     "ctaPrimary": "Loslegen",
     "ctaSecondary": "Für Teams"
   },
@@ -258,7 +258,7 @@
     "formError": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
   },
   "authShell": {
-    "sideTag": "Busyflix · Streaming",
+    "sideTag": "BusyFlix · Streaming",
     "headingLine1": "Schau weiter,",
     "headingLine2": "wo du aufgehört hast.",
     "description": "Business-Storytelling in Kinoqualität. Ein Abo, unbegrenztes Streaming."
@@ -354,7 +354,7 @@
     "wrongAccountTitle": "Falsches Konto",
     "wrongAccountBody": "Diese Einladung wurde an {invitedEmail} gesendet. Du bist aktuell als {currentEmail} angemeldet. Melde dich ab und mit dem richtigen Konto an.",
     "joinTitle": "Dem Team {org} beitreten",
-    "joinBody": "Mit Annahme der Einladung wirst du zum Busyflix-Abo deiner Firma hinzugefügt.",
+    "joinBody": "Mit Annahme der Einladung wirst du zum BusyFlix-Abo deiner Firma hinzugefügt.",
     "accept": "Einladung annehmen",
     "reject": "Ablehnen",
     "processing": "Wird verarbeitet…",
@@ -762,10 +762,10 @@
     "newContent": "Neues Training erstellen",
     "newContentBody": "Nach dem Erstellen kannst du Episoden und Videos hinzufügen. Veröffentliche es, sobald es fertig ist.",
     "contentOrgOnly": "Nur für dein Unternehmen sichtbar",
-    "contentAssigned": "Von Busyflix deinem Unternehmen zugewiesene Inhalte",
-    "contentAssignedBody": "Diese Inhalte werden vom Busyflix-Team erstellt und zugewiesen; sie können hier nicht bearbeitet werden.",
+    "contentAssigned": "Von BusyFlix deinem Unternehmen zugewiesene Inhalte",
+    "contentAssignedBody": "Diese Inhalte werden vom BusyFlix-Team erstellt und zugewiesen; sie können hier nicht bearbeitet werden.",
     "contentAssignedEmpty": "Deinem Unternehmen sind noch keine Inhalte zugewiesen.",
-    "contentAssignedBadge": "Busyflix-Inhalt",
+    "contentAssignedBadge": "BusyFlix-Inhalt",
     "contentAudience": "Zielgruppe",
     "contentAudienceBody": "Standardmäßig sieht es das ganze Unternehmen. Wähle Abteilungen aus, um die Sichtbarkeit auf deren Mitglieder zu beschränken.",
     "contentAllCompany": "Ganzes Unternehmen",
@@ -914,7 +914,7 @@
     "exclusiveCount": "{count, plural, one {# Inhalt} other {# Inhalte}}"
   },
   "seo": {
-    "homeTitle": "Busyflix: Das Netflix der Wirtschaftsbildung",
+    "homeTitle": "BusyFlix: Das Netflix der Wirtschaftsbildung",
     "homeDescription": "Führung, Unternehmertum und Talententwicklung: Wirtschaftsbildung, die wie eine Serie streamt."
   },
   "toasts": {

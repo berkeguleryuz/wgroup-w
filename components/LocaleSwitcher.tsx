@@ -22,7 +22,12 @@ function applyLocaleAndReload(next: string) {
   reloadAfterBusyflixLoadingPaint();
 }
 
-export function LocaleSwitcher() {
+export function LocaleSwitcher({
+  openUp = false,
+}: {
+  /** For a switcher near the bottom of the screen, where the list would be cut off. */
+  openUp?: boolean;
+}) {
   const locale = useLocale();
   const t = useTranslations("localeSwitcher");
   const [isPending, setIsPending] = useState(false);
@@ -72,7 +77,9 @@ export function LocaleSwitcher() {
       {open && (
         <ul
           role="listbox"
-          className="absolute right-0 top-full z-50 mt-2 flex min-w-[10rem] flex-col overflow-hidden rounded-11 border border-border bg-background py-1 shadow-[0_10px_40px_-20px_rgb(var(--shadow-rgb)/0.35)]"
+          className={`absolute right-0 z-50 flex min-w-[10rem] flex-col overflow-hidden rounded-11 border border-border bg-background py-1 shadow-[0_10px_40px_-20px_rgb(var(--shadow-rgb)/0.35)] ${
+            openUp ? "bottom-full mb-2" : "top-full mt-2"
+          }`}
         >
           {routing.locales.map((l) => {
             const active = l === locale;

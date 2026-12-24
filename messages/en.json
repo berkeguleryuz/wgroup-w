@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Busyflix",
+    "appName": "BusyFlix",
     "getStarted": "Get started",
     "goToApp": "Go to app",
     "login": "Log in",
@@ -100,7 +100,7 @@
     "f4Body": "Bring your whole company on board in minutes. Per-seat pricing, viewing analytics and a single admin dashboard, all in one place."
   },
   "categories": {
-    "sectionTag": "The Busyflix library",
+    "sectionTag": "The <brand>BusyFlix</brand> library",
     "heading": "What's on.",
     "seriesTitle": "Series",
     "seriesTag": "Deep dives",
@@ -123,7 +123,7 @@
   },
   "featuredLibrary": {
     "sectionTag": "Featured",
-    "heading": "Currently on Busyflix.",
+    "heading": "Currently on BusyFlix.",
     "seeFull": "See the full library →",
     "empty": "Library is being prepared. Featured titles will appear here shortly.",
     "series": "Series",
@@ -161,7 +161,7 @@
   },
   "corporateCTA": {
     "sectionTag": "For teams",
-    "tagline": "For business · Busyflix",
+    "tagline": "For business · <brand>BusyFlix</brand>",
     "headingLine1": "Train your whole",
     "headingLine2": "team in a day.",
     "description": "Seat-based pricing, bulk invites and per-company usage reporting. One dashboard, one invoice, zero course management.",
@@ -188,7 +188,7 @@
     "q2": "What's the difference between personal and business plans?",
     "a2": "Personal is self-serve, one seat. Business is priced per seat, quoted by our sales team; the company admin invites employees and tracks usage from one dashboard.",
     "q3": "Who creates the content?",
-    "a3": "All content is produced by the Busyflix editorial team, featuring domain experts as hosts and collaborators.",
+    "a3": "All content is produced by the BusyFlix editorial team, featuring domain experts as hosts and collaborators.",
     "q4": "What video quality do you ship?",
     "a4": "All titles stream at high quality on desktop and mobile, auto-adapting to your connection.",
     "q5": "Can I try before I subscribe?",
@@ -198,7 +198,7 @@
     "kicker": "Your next episode starts tonight.",
     "headingLine1": "Press play",
     "headingLine2": "on your career.",
-    "description": "Join Busyflix today. Seven-day free preview on every title. Cancel whenever. Grow forever.",
+    "description": "Join BusyFlix today. Seven-day free preview on every title. Cancel whenever. Grow forever.",
     "ctaPrimary": "Get started",
     "ctaSecondary": "For teams"
   },
@@ -258,7 +258,7 @@
     "formError": "Something went wrong. Please try again."
   },
   "authShell": {
-    "sideTag": "Busyflix · Streaming",
+    "sideTag": "BusyFlix · Streaming",
     "headingLine1": "Keep watching",
     "headingLine2": "where you left off.",
     "description": "Cinematic business storytelling. One subscription, unlimited streaming."
@@ -354,7 +354,7 @@
     "wrongAccountTitle": "Wrong account",
     "wrongAccountBody": "This invitation was sent to {invitedEmail}. You're currently signed in as {currentEmail}. Sign out and log in with the correct account.",
     "joinTitle": "Join the {org} team",
-    "joinBody": "Accepting the invitation adds you to your company's Busyflix subscription.",
+    "joinBody": "Accepting the invitation adds you to your company's BusyFlix subscription.",
     "accept": "Accept invitation",
     "reject": "Decline",
     "processing": "Processing…",
@@ -762,10 +762,10 @@
     "newContent": "Create new training",
     "newContentBody": "After creating the training you can add episodes and videos. Publish it when it's ready.",
     "contentOrgOnly": "Visible to your company only",
-    "contentAssigned": "Content assigned to your company by Busyflix",
-    "contentAssignedBody": "These are prepared and assigned by the Busyflix team; they can't be edited here.",
+    "contentAssigned": "Content assigned to your company by BusyFlix",
+    "contentAssignedBody": "These are prepared and assigned by the BusyFlix team; they can't be edited here.",
     "contentAssignedEmpty": "No content assigned to your company yet.",
-    "contentAssignedBadge": "Busyflix content",
+    "contentAssignedBadge": "BusyFlix content",
     "contentAudience": "Audience",
     "contentAudienceBody": "By default the whole company can see it. Select specific departments to limit visibility to their members.",
     "contentAllCompany": "Whole company",
@@ -914,7 +914,7 @@
     "exclusiveCount": "{count, plural, one {# title} other {# titles}}"
   },
   "seo": {
-    "homeTitle": "Busyflix: The Netflix of business education",
+    "homeTitle": "BusyFlix: The Netflix of business education",
     "homeDescription": "Leadership, entrepreneurship and talent development: business education that streams like a series."
   },
   "toasts": {

@@ -58,7 +58,10 @@ export function CategoryShowcase() {
         <div className="flex items-end justify-between gap-6 flex-wrap">
           <div>
             <span className="font-accent text-xl text-muted-foreground">
-              {t("sectionTag")}
+              {t.rich("sectionTag", {
+                // Shown in capitals: as Turkish text the name would get an "İ".
+                brand: (chunks) => <span lang="en">{chunks}</span>,
+              })}
             </span>
             <h2 className="mt-2 text-3xl md:text-5xl font-display">
               {t("heading")}

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/lib/i18n/navigation";
@@ -11,14 +10,7 @@ export function MarketingFooter() {
     <footer className="border-t border-border/60 bg-muted/40">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
-          <Wordmark href="/" />
-          <Image
-            src="/logo-transparent.webp"
-            alt={t("common.appName")}
-            width={57}
-            height={80}
-            className="mt-4 h-20 w-auto"
-          />
+          <Wordmark href="/" size="lg" />
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
             {t("footer.tagline")}
           </p>
@@ -43,7 +35,7 @@ export function MarketingFooter() {
         </div>
       </div>
       <div className="border-t border-border/60 px-6 py-4 text-center text-xs text-muted-foreground">
-        © <CopyrightYear /> {t("common.appName").toLowerCase()}
+        © <CopyrightYear /> {t("common.appName")}
       </div>
     </footer>
   );

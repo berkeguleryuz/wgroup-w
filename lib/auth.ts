@@ -45,7 +45,7 @@ export const USER_ROLES = [
 export type UserRole = (typeof USER_ROLES)[number];
 
 export const auth = betterAuth({
-  appName: "Busyflix",
+  appName: "BusyFlix",
   baseURL: AUTH_BASE_URL,
   secret: process.env.BETTER_AUTH_SECRET,
 

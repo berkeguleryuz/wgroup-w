@@ -43,18 +43,17 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
-  title: { default: "Busyflix", template: "%s · Busyflix" },
+  title: { default: "BusyFlix", template: "%s · BusyFlix" },
   description: DESCRIPTION,
   openGraph: {
     type: "website",
-    siteName: "Busyflix",
-    title: "Busyflix",
+    siteName: "BusyFlix",
+    title: "BusyFlix",
     description: DESCRIPTION,
-    url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Busyflix",
+    title: "BusyFlix",
     description: DESCRIPTION,
   },
 };

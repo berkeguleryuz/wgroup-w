@@ -88,7 +88,7 @@ test("wires the global overlay, pre-paint script, and reduced motion policy", ()
 
   assert.match(layout, /<BusyflixLoadingScreen\s*\/>/);
   assert.match(initScript, /busyflixLoadingInitScript/);
-  assert.match(component, /logo-transparent\.webp/);
+  assert.match(component, /BusyFlix\.com-Seffaf\.svg/);
   assert.match(component, /remainingBusyflixLoadingTime/);
   assert.match(css, /html\[data-busyflix-loading\]/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);

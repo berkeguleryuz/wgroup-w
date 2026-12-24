@@ -20,6 +20,9 @@ type Props = {
   corporateMember?: boolean;
 };
 
+const SOLID_BAR =
+  "bg-background border-b border-border/60 shadow-[0_8px_30px_-16px_rgb(var(--shadow-rgb)/0.35)]";
+
 export function AppTopbar({
   userName,
   userEmail,
@@ -38,6 +41,7 @@ export function AppTopbar({
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
+  const headerRef = useRef<HTMLElement>(null);
 
   const isHome = pathname === "/app";
   const onDiscover = pathname === "/app/discover";
@@ -54,8 +58,10 @@ export function AppTopbar({
   const isPanel = segs[1] === "admin" || segs[1] === "editor";
 
   useEffect(() => {
+    const scroller = headerRef.current?.closest("[data-app-scroller]");
+    if (!scroller) return;
     const onScroll = () => {
-      const y = window.scrollY;
+      const y = scroller.scrollTop;
       setScrolled(y > 80);
       // Hide while scrolling down past the bar, reveal on any upward scroll.
       // The 4px dead zone filters out trackpad jitter; near the top the bar
@@ -66,8 +72,8 @@ export function AppTopbar({
       lastY.current = y;
     };
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+    return () => scroller.removeEventListener("scroll", onScroll);
   }, []);
 
   // Never leave the bar hidden after a navigation — adjust during render
@@ -141,22 +147,38 @@ export function AppTopbar({
   // Theme-aware everywhere: the tokens flip with .dark, so the hero overlay
   // fades from the page background (cream in light, warm-dark in dark) instead
   // of hardcoded black — the hero top no longer starts pitch black in light.
+  // The title page's hero stays dark in both themes, so only the dark theme can
+  // lay a see-through bar over it; the light theme gets the solid one there.
   const headerBg = isPanel
     ? "bg-gradient-to-b from-background from-80% to-transparent"
     : overlay
-      ? "bg-gradient-to-b from-near-white/95 via-near-white/40 to-transparent dark:from-background/90 dark:via-background/40"
+      ? isHome
+        ? "bg-gradient-to-b from-near-white/95 via-near-white/40 to-transparent dark:from-background/90 dark:via-background/40"
+        : `${SOLID_BAR} dark:border-b-0 dark:bg-transparent dark:bg-gradient-to-b dark:from-background/90 dark:via-background/40 dark:to-transparent dark:shadow-none`
       : transparentLight
         ? "bg-transparent"
-        : "bg-background border-b border-border/60 shadow-[0_8px_30px_-16px_rgb(var(--shadow-rgb)/0.35)]";
+        : SOLID_BAR;
+
+  // The panels keep the bar in place, because their side menu is pinned below
+  // it. Elsewhere it also returns while someone tabs through it. The extra 24px
+  // take the shadow out of view as well.
+  const barPosition =
+    hidden && !open && !isPanel
+      ? "-translate-y-[calc(100%+24px)] has-[:focus-visible]:translate-y-0"
+      : "translate-y-0";
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-[transform,background-color,border-color,box-shadow] duration-300 ${headerBg} ${
-        hidden && !open ? "-translate-y-full" : "translate-y-0"
-      }`}
+      ref={headerRef}
+      className={`fixed inset-x-0 top-0 z-40 transition-[transform,background-color,border-color,box-shadow] duration-300 ${headerBg} ${barPosition}`}
     >
       <div className="flex h-16 w-full items-center gap-7 px-4 md:px-6 lg:px-8">
-        <Wordmark href="/app" className="shrink-0" />
+        {/* On small laptops the full nav leaves room for the mark only. The
+            panels have no nav here, so they keep the full logo. */}
+        <Wordmark
+          href="/app"
+          className={isPanel ? "" : "lg:max-xl:[&>svg]:hidden"}
+        />
 
         <nav
           className={`hidden items-center gap-6 ${isPanel ? "" : "lg:flex"}`}

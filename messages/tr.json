@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Busyflix",
+    "appName": "BusyFlix",
     "getStarted": "Üye ol",
     "goToApp": "Uygulamaya git",
     "login": "Giriş yap",
@@ -100,7 +100,7 @@
     "f4Body": "Şirketini dakikalar içinde platforma ekle. Kullanıcı bazlı fiyatlandırma, izlenme istatistikleri ve tek panelden yönetim bir arada."
   },
   "categories": {
-    "sectionTag": "Busyflix kütüphanesi",
+    "sectionTag": "<brand>BusyFlix</brand> kütüphanesi",
     "heading": "Neler var?",
     "seriesTitle": "Diziler",
     "seriesTag": "Derinlemesine",
@@ -123,7 +123,7 @@
   },
   "featuredLibrary": {
     "sectionTag": "Öne çıkan",
-    "heading": "Şu an Busyflix'te.",
+    "heading": "Şu an BusyFlix'te.",
     "seeFull": "Tüm kütüphaneyi gör →",
     "empty": "Kütüphane hazırlanıyor. Öne çıkan içerikler yakında burada olacak.",
     "series": "Dizi",
@@ -161,7 +161,7 @@
   },
   "corporateCTA": {
     "sectionTag": "Kurumsal",
-    "tagline": "İş dünyası için · Busyflix",
+    "tagline": "İş dünyası için · <brand>BusyFlix</brand>",
     "headingLine1": "Ekibini bir günde",
     "headingLine2": "eğitime başlat.",
     "description": "Koltuk bazlı fiyatlandırma, toplu davet ve şirket bazlı kullanım raporları. Tek panel, tek fatura, sıfır kurs yönetimi.",
@@ -188,7 +188,7 @@
     "q2": "Bireysel ve kurumsal plan farkı ne?",
     "a2": "Bireysel self-servistir, tek kişiliktir. Kurumsal koltuk bazlı tekliflendirilir; şirket yöneticisi çalışanları tek panelden davet eder ve kullanımı takip eder.",
     "q3": "İçerikleri kim hazırlıyor?",
-    "a3": "Tüm içerikler Busyflix editöryal ekibi tarafından, alanında uzman isimlerin sunuculuğunda hazırlanır.",
+    "a3": "Tüm içerikler BusyFlix editöryal ekibi tarafından, alanında uzman isimlerin sunuculuğunda hazırlanır.",
     "q4": "Video kalitesi nasıl?",
     "a4": "Tüm içerikler web ve mobilde yüksek kalitede yayınlanır; bağlantına göre otomatik optimize edilir.",
     "q5": "Üye olmadan deneyebilir miyim?",
@@ -198,7 +198,7 @@
     "kicker": "Bu akşam yeni bir bölüm seni bekliyor.",
     "headingLine1": "Kariyerinde",
     "headingLine2": "oynat tuşuna bas.",
-    "description": "Bugün Busyflix'e katıl. Her başlıkta 7 gün ücretsiz önizleme. İstediğin zaman iptal. Sürekli büyü.",
+    "description": "Bugün BusyFlix'e katıl. Her başlıkta 7 gün ücretsiz önizleme. İstediğin zaman iptal. Sürekli büyü.",
     "ctaPrimary": "Üye ol",
     "ctaSecondary": "Ekip için"
   },
@@ -258,7 +258,7 @@
     "formError": "Bir şeyler ters gitti. Lütfen tekrar dene."
   },
   "authShell": {
-    "sideTag": "Busyflix · Streaming",
+    "sideTag": "BusyFlix · Streaming",
     "headingLine1": "Bugün",
     "headingLine2": "izlemeye devam et.",
     "description": "Sinema kalitesinde iş dünyası yapımları. Tek abonelik, sınırsız izleme."
@@ -354,7 +354,7 @@
     "wrongAccountTitle": "Yanlış hesap",
     "wrongAccountBody": "Bu davet {invitedEmail} için gönderilmiş. Şu anda {currentEmail} ile giriş yapmışsın. Çıkış yapıp doğru hesapla giriş yap.",
     "joinTitle": "{org} ekibine katıl",
-    "joinBody": "Daveti kabul ettiğinde şirketinin Busyflix aboneliğine eklenirsin.",
+    "joinBody": "Daveti kabul ettiğinde şirketinin BusyFlix aboneliğine eklenirsin.",
     "accept": "Daveti kabul et",
     "reject": "Reddet",
     "processing": "İşleniyor…",
@@ -762,10 +762,10 @@
     "newContent": "Yeni eğitim oluştur",
     "newContentBody": "Eğitimi oluşturduktan sonra bölüm ve video ekleyebilirsin. Hazır olduğunda yayınla.",
     "contentOrgOnly": "Sadece şirketine görünür",
-    "contentAssigned": "Busyflix'in şirketine atadığı içerikler",
-    "contentAssignedBody": "Bu içerikler Busyflix ekibi tarafından şirketin için hazırlanıp atanır; buradan düzenlenemez.",
+    "contentAssigned": "BusyFlix'in şirketine atadığı içerikler",
+    "contentAssignedBody": "Bu içerikler BusyFlix ekibi tarafından şirketin için hazırlanıp atanır; buradan düzenlenemez.",
     "contentAssignedEmpty": "Şirketine atanmış içerik yok.",
-    "contentAssignedBadge": "Busyflix içeriği",
+    "contentAssignedBadge": "BusyFlix içeriği",
     "contentAudience": "Hedef kitle",
     "contentAudienceBody": "Varsayılan olarak tüm şirket görür. Belirli departmanlar seçersen içerik sadece o departmanlardaki çalışanlara görünür.",
     "contentAllCompany": "Tüm şirket",
@@ -914,7 +914,7 @@
     "exclusiveCount": "{count} içerik"
   },
   "seo": {
-    "homeTitle": "Busyflix: İş eğitiminin Netflix'i",
+    "homeTitle": "BusyFlix: İş eğitiminin Netflix'i",
     "homeDescription": "Liderlik, girişimcilik ve yetenek gelişimi; dizi formatında akan iş eğitimi."
   },
   "toasts": {

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="464" viewBox="335 138 390 464">
+  <defs>
+    <linearGradient
+       id="top"
+       x1="0"
+       y1=".15"
+       x2="1"
+       y2=".52">
+      <stop
+         stop-color="#002e9e" />
+      <stop
+         offset=".32"
+         stop-color="#0062df" />
+      <stop
+         offset=".6"
+         stop-color="#00a5fa" />
+      <stop
+         offset=".86"
+         stop-color="#28ebfa" />
+      <stop
+         offset="1"
+         stop-color="#00c9fa" />
+    </linearGradient>
+    <linearGradient
+       id="bottom"
+       x1="0"
+       y1=".65"
+       x2="1"
+       y2=".28">
+      <stop
+         stop-color="#002999" />
+      <stop
+         offset=".32"
+         stop-color="#0060de" />
+      <stop
+         offset=".7"
+         stop-color="#00a4fc" />
+      <stop
+         offset="1"
+         stop-color="#31f5fa" />
+    </linearGradient>
+    <linearGradient
+       id="inner"
+       x1="0"
+       y1=".43"
+       x2="1"
+       y2=".58">
+      <stop
+         stop-color="#003797" />
+      <stop
+         offset=".24"
+         stop-color="#000d2b" />
+      <stop
+         offset=".52"
+         stop-color="#001b46" />
+      <stop
+         offset=".8"
+         stop-color="#004a9d" />
+      <stop
+         offset="1"
+         stop-color="#00a0f6" />
+    </linearGradient>
+    <radialGradient
+       id="play"
+       cx=".55"
+       cy=".35"
+       r=".76">
+      <stop
+         stop-color="#ff0036" />
+      <stop
+         offset=".5"
+         stop-color="#ec0022" />
+      <stop
+         offset="1"
+         stop-color="#940015" />
+    </radialGradient>
+  </defs>
+  <g>
+    <path
+       fill="url(#inner)"
+       d="M337 535V222H583Q686 222 686 299Q686 357 596 369Q694 380 699 433L684 510Z" />
+    <path
+       fill="url(#top)"
+       d="M337 346V221C337 174 370 140 425 140H522C651 140 700 186 707 250C716 320 659 366 592 369C640 365 671 343 670 312C668 258 590 254 510 256C395 259 337 283 337 346Z" />
+    <path
+       fill="url(#bottom)"
+       d="M596 369C671 376 725 412 723 484C720 562 652 600 547 600L424 599C367 599 337 569 337 535C337 479 413 461 524 462C615 463 682 470 686 425C689 394 646 375 596 369Z" />
+    <path
+       fill="url(#play)"
+       d="M416 283Q416 269 429 276L580 361Q591 369 580 377L429 465Q416 472 416 458Z" />
+  </g>
+</svg>

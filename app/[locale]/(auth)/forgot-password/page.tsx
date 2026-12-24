@@ -11,7 +11,7 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "forgotPassword" });
-  return { title: `${t("heading")} · Busyflix` };
+  return { title: t("heading") };
 }
 
 export default async function ForgotPasswordPage({
