@@ -33,17 +33,16 @@ export function BusyflixLoadingScreen() {
       className="bf-loading-screen"
       role="status"
       aria-live="polite"
-      aria-label="Busyflix"
+      aria-label="BusyFlix"
       aria-busy="true"
     >
       <div className="bf-loading-screen__content">
         <Image
           className="bf-loading-screen__logo"
-          src="/logo-transparent.webp"
+          src="/BusyFlix.com-Seffaf.svg"
           alt=""
-          width={480}
-          height={640}
-          sizes="(max-width: 767px) 88px, 128px"
+          width={960}
+          height={880}
           preload
         />
         <span className="bf-loading-screen__track" aria-hidden="true">

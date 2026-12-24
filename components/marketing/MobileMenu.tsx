@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import gsap from "gsap";
@@ -17,14 +17,15 @@ import type { MarketingUser } from "@/components/marketing/MarketingHeader";
 export function MobileMenu({ user }: { user?: MarketingUser | null }) {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
-  // The overlay is portaled to <body>: the header pill uses backdrop-blur,
-  // which makes it the containing block for fixed descendants and would trap
-  // the "fullscreen" panel inside the pill.
-  const mounted = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
+  // The overlay is portaled out of the header pill: the pill uses
+  // backdrop-blur, which makes it the containing block for fixed descendants
+  // and would trap the "fullscreen" panel inside it. It goes into the page
+  // frame and not to <body>: the frame is a stacking context of its own, so a
+  // panel outside it would cover the header, close button included.
+  const [frame, setFrame] = useState<Element | null>(null);
+  const rootRef = useCallback((el: HTMLDivElement | null) => {
+    setFrame(el?.closest("[data-page-frame]") ?? null);
+  }, []);
   const overlayRef = useRef<HTMLDivElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
@@ -83,7 +84,7 @@ export function MobileMenu({ user }: { user?: MarketingUser | null }) {
 
       tlRef.current = tl;
     },
-    { dependencies: [mounted], scope: overlayRef, revertOnUpdate: true },
+    { dependencies: [frame], scope: overlayRef, revertOnUpdate: true },
   );
 
   useEffect(() => {
@@ -106,8 +107,16 @@ export function MobileMenu({ user }: { user?: MarketingUser | null }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
+    // The header stays usable above the open menu, so its links close it too.
+    const onClick = (e: MouseEvent) => {
+      if ((e.target as Element).closest("header a")) setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+    };
   }, [open]);
 
   const overlay = (
@@ -184,7 +193,7 @@ export function MobileMenu({ user }: { user?: MarketingUser | null }) {
               {t("common.login")}
             </Link>
           )}
-          <LocaleSwitcher />
+          <LocaleSwitcher openUp />
         </div>
         <Link
           href={user ? "/app" : "/register"}
@@ -198,7 +207,7 @@ export function MobileMenu({ user }: { user?: MarketingUser | null }) {
   );
 
   return (
-    <div className="md:hidden">
+    <div ref={rootRef} className="md:hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -230,7 +239,7 @@ export function MobileMenu({ user }: { user?: MarketingUser | null }) {
         </span>
       </button>
 
-      {mounted && createPortal(overlay, document.body)}
+      {frame && createPortal(overlay, frame)}
     </div>
   );
 }

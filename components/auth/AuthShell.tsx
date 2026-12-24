@@ -42,11 +42,11 @@ export async function AuthShell({
 
         <div className="relative max-w-lg">
           <Image
-            src="/logo-transparent.webp"
+            src="/busyflix-mark.svg"
             alt=""
             aria-hidden
-            width={86}
-            height={120}
+            width={390}
+            height={464}
             className="mb-8 h-28 w-auto"
           />
           <h2 className="font-display text-4xl leading-[1.05] tracking-[-0.01em] md:text-5xl lg:text-6xl">

@@ -27,7 +27,10 @@ export function CorporateCTA() {
             {t("sectionTag")}
           </span>
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-            {t("tagline")}
+            {t.rich("tagline", {
+              // Shown in capitals: as Turkish text the name would get an "İ".
+              brand: (chunks) => <span lang="en">{chunks}</span>,
+            })}
           </span>
         </div>
 

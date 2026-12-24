@@ -7,7 +7,7 @@ import { Resend } from "resend";
 import { maskEmail, safeErrorMessage } from "./security/log-redaction";
 import { resolvePublicAppUrl } from "./app-url";
 
-const FROM = process.env.EMAIL_FROM || "Busyflix <noreply@businessflix.app>";
+const FROM = process.env.EMAIL_FROM || "BusyFlix <noreply@businessflix.app>";
 
 // Logo ships as an inline CID attachment instead of a remote URL: mail
 // clients can't fetch localhost in dev, and remote images are often blocked
@@ -113,83 +113,83 @@ export function resolveEmailLocale(l: string | null | undefined): EmailLocale {
 
 const EMAIL_MESSAGES = {
   en: {
-    footerTag: "Busyflix · Cinema-grade productions for the business world.",
+    footerTag: "BusyFlix · Cinema-grade productions for the business world.",
     linkHome: "Home",
     linkPricing: "Pricing",
     linkBusiness: "For Business",
     linkLogin: "Log in",
-    verifySubject: "Busyflix — Verify your email",
+    verifySubject: "BusyFlix — Verify your email",
     verifyTitle: "Verify your email",
     verifyBody: "<p>Click the button below to activate your account.</p>",
     verifyCta: "Verify email",
-    resetSubject: "Busyflix — Reset your password",
+    resetSubject: "BusyFlix — Reset your password",
     resetTitle: "Reset your password",
     resetBody:
       "<p>Click the button below to reset your password. If you didn't request this, you can safely ignore this email.</p>",
     resetCta: "Reset password",
-    inviteSubject: (org: string) => `${org} invited you to Busyflix`,
-    inviteTitle: (org: string) => `Join ${org} on Busyflix`,
+    inviteSubject: (org: string) => `${org} invited you to BusyFlix`,
+    inviteTitle: (org: string) => `Join ${org} on BusyFlix`,
     inviteBody: (inviter: string, org: string) =>
-      `<p><strong>${inviter}</strong> has invited you to Busyflix on behalf of <strong>${org}</strong>.</p>`,
+      `<p><strong>${inviter}</strong> has invited you to BusyFlix on behalf of <strong>${org}</strong>.</p>`,
     inviteCta: "Accept invitation",
-    welcomeSubject: (org: string) => `Busyflix — Your ${org} account is ready`,
+    welcomeSubject: (org: string) => `BusyFlix — Your ${org} account is ready`,
     welcomeTitle: (org: string) => `Your ${org} account is ready`,
     welcomeBody: (org: string) =>
-      `<p>Your corporate Busyflix account for <strong>${org}</strong> has been created. Set your password with the button below to sign in for the first time.</p>`,
+      `<p>Your corporate BusyFlix account for <strong>${org}</strong> has been created. Set your password with the button below to sign in for the first time.</p>`,
     welcomeCta: "Set your password",
   },
   tr: {
-    footerTag: "Busyflix · İş dünyası için sinema kalitesinde yapımlar.",
+    footerTag: "BusyFlix · İş dünyası için sinema kalitesinde yapımlar.",
     linkHome: "Ana sayfa",
     linkPricing: "Fiyatlandırma",
     linkBusiness: "Kurumsal",
     linkLogin: "Giriş yap",
-    verifySubject: "Busyflix — E-postanı doğrula",
+    verifySubject: "BusyFlix — E-postanı doğrula",
     verifyTitle: "E-postanı doğrula",
     verifyBody:
       "<p>Hesabını etkinleştirmek için aşağıdaki butona tıkla.</p>",
     verifyCta: "E-postayı doğrula",
-    resetSubject: "Busyflix — Şifreni sıfırla",
+    resetSubject: "BusyFlix — Şifreni sıfırla",
     resetTitle: "Şifreni sıfırla",
     resetBody:
       "<p>Şifreni sıfırlamak için aşağıdaki butona tıkla. Bu isteği sen yapmadıysan bu e-postayı yok sayabilirsin.</p>",
     resetCta: "Şifreyi sıfırla",
-    inviteSubject: (org: string) => `${org} seni Busyflix'e davet etti`,
-    inviteTitle: (org: string) => `${org} ekibine Busyflix'te katıl`,
+    inviteSubject: (org: string) => `${org} seni BusyFlix'e davet etti`,
+    inviteTitle: (org: string) => `${org} ekibine BusyFlix'te katıl`,
     inviteBody: (inviter: string, org: string) =>
-      `<p><strong>${inviter}</strong>, seni <strong>${org}</strong> adına Busyflix'e davet etti.</p>`,
+      `<p><strong>${inviter}</strong>, seni <strong>${org}</strong> adına BusyFlix'e davet etti.</p>`,
     inviteCta: "Daveti kabul et",
-    welcomeSubject: (org: string) => `Busyflix — ${org} kurumsal hesabınız hazır`,
+    welcomeSubject: (org: string) => `BusyFlix — ${org} kurumsal hesabınız hazır`,
     welcomeTitle: (org: string) => `${org} hesabınız hazır`,
     welcomeBody: (org: string) =>
-      `<p><strong>${org}</strong> kurumsal Busyflix hesabınız oluşturuldu. İlk girişini yapmak için aşağıdaki butonla şifreni belirle.</p>`,
+      `<p><strong>${org}</strong> kurumsal BusyFlix hesabınız oluşturuldu. İlk girişini yapmak için aşağıdaki butonla şifreni belirle.</p>`,
     welcomeCta: "Şifreni belirle",
   },
   de: {
-    footerTag: "Busyflix · Produktionen in Kinoqualität für die Businesswelt.",
+    footerTag: "BusyFlix · Produktionen in Kinoqualität für die Businesswelt.",
     linkHome: "Startseite",
     linkPricing: "Preise",
     linkBusiness: "Für Unternehmen",
     linkLogin: "Anmelden",
-    verifySubject: "Busyflix — Bestätige deine E-Mail",
+    verifySubject: "BusyFlix — Bestätige deine E-Mail",
     verifyTitle: "Bestätige deine E-Mail",
     verifyBody:
       "<p>Klicke auf den Button unten, um dein Konto zu aktivieren.</p>",
     verifyCta: "E-Mail bestätigen",
-    resetSubject: "Busyflix — Passwort zurücksetzen",
+    resetSubject: "BusyFlix — Passwort zurücksetzen",
     resetTitle: "Passwort zurücksetzen",
     resetBody:
       "<p>Klicke auf den Button unten, um dein Passwort zurückzusetzen. Falls du das nicht angefordert hast, kannst du diese E-Mail ignorieren.</p>",
     resetCta: "Passwort zurücksetzen",
-    inviteSubject: (org: string) => `${org} hat dich zu Busyflix eingeladen`,
-    inviteTitle: (org: string) => `Tritt ${org} auf Busyflix bei`,
+    inviteSubject: (org: string) => `${org} hat dich zu BusyFlix eingeladen`,
+    inviteTitle: (org: string) => `Tritt ${org} auf BusyFlix bei`,
     inviteBody: (inviter: string, org: string) =>
-      `<p><strong>${inviter}</strong> hat dich im Namen von <strong>${org}</strong> zu Busyflix eingeladen.</p>`,
+      `<p><strong>${inviter}</strong> hat dich im Namen von <strong>${org}</strong> zu BusyFlix eingeladen.</p>`,
     inviteCta: "Einladung annehmen",
-    welcomeSubject: (org: string) => `Busyflix — Ihr Konto für ${org} ist bereit`,
+    welcomeSubject: (org: string) => `BusyFlix — Ihr Konto für ${org} ist bereit`,
     welcomeTitle: (org: string) => `Ihr Konto für ${org} ist bereit`,
     welcomeBody: (org: string) =>
-      `<p>Ihr Busyflix-Firmenkonto für <strong>${org}</strong> wurde erstellt. Legen Sie mit dem Button unten Ihr Passwort fest, um sich zum ersten Mal anzumelden.</p>`,
+      `<p>Ihr BusyFlix-Firmenkonto für <strong>${org}</strong> wurde erstellt. Legen Sie mit dem Button unten Ihr Passwort fest, um sich zum ersten Mal anzumelden.</p>`,
     welcomeCta: "Passwort festlegen",
   },
 } as const;
@@ -220,8 +220,7 @@ function wrap(
             <tr>
               <td style="border-radius:11px 11px 0 0;background:#0c0907;padding:30px 40px 26px" align="center">
                 <a href="${APP_URL}" style="text-decoration:none">
-                  <img src="cid:${LOGO_CID}" width="58" height="80" alt="Busyflix" style="display:block;border:0;margin:0 auto 12px" />
-                  <span style="font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:600;letter-spacing:0.5px;color:#fbf7f6">busyflix</span>
+                  <img src="cid:${LOGO_CID}" width="160" height="129" alt="BusyFlix.com" style="display:block;border:0;margin:0 auto;font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:600;color:#fbf7f6" />
                 </a>
               </td>
             </tr>
@@ -245,7 +244,7 @@ function wrap(
                   &nbsp;&middot;&nbsp;
                   <a href="${APP_URL}/login" style="color:#5b534a;text-decoration:underline">${m.linkLogin}</a>
                 </p>
-                <p style="margin:0;font-family:-apple-system,'Segoe UI',sans-serif;font-size:11px;color:#5b534a">&copy; ${new Date().getFullYear()} Busyflix &middot; Wgroup GmbH</p>
+                <p style="margin:0;font-family:-apple-system,'Segoe UI',sans-serif;font-size:11px;color:#5b534a">&copy; ${new Date().getFullYear()} BusyFlix &middot; Wgroup GmbH</p>
               </td>
             </tr>
           </table>

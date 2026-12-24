@@ -17,7 +17,11 @@ export default async function MarketingLayout({
 
   return (
     // Framed "card" chrome for the public site (8px inset, rounded).
-    <div className="fixed inset-2 overflow-hidden rounded-11 bg-background">
+    // <MobileMenu> looks for `data-page-frame` to place its panel.
+    <div
+      data-page-frame
+      className="fixed inset-2 overflow-hidden rounded-11 bg-background"
+    >
       <div className="h-full w-full overflow-y-auto overflow-x-hidden">
         <div className="flex min-h-full flex-col">
           <MarketingHeader />

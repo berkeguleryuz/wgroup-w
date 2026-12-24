@@ -15,6 +15,7 @@
   --muted: #f1ebe7;
   --muted-foreground: #5b534a;
   --border: #e6dccc;
+  --brand-cyan: #00cffa; /* ".com" in the logo */
 
   /* Fixed visual-system colors for cinematic surfaces and illustrations.
      Components consume these variables instead of defining their own colors. */
@@ -188,6 +189,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-near-white: var(--near-white);
+  --color-brand-cyan: var(--brand-cyan);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -215,6 +217,9 @@ body {
   overflow: hidden;
   background: var(--surface-dark);
   color: var(--surface-dark-foreground);
+  /* The logo has white lettering, so high-contrast modes must not swap the
+     dark background for a light one. */
+  forced-color-adjust: none;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -241,7 +246,7 @@ html[data-busyflix-loading] .bf-loading-screen {
 }
 
 .bf-loading-screen__logo {
-  width: clamp(5.5rem, 12vw, 8rem);
+  width: clamp(11rem, 20vw, 15rem);
   height: auto;
   object-fit: contain;
   opacity: 1;

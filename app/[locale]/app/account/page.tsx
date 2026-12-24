@@ -18,7 +18,7 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "account" });
-  return { title: `${t("heading")} · Busyflix` };
+  return { title: t("heading") };
 }
 
 async function updateProfile(formData: FormData) {

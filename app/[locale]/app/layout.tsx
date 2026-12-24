@@ -24,7 +24,11 @@ export default async function AppLayout({
     // Full-screen shell for the app — no inset frame / rounding (unlike the
     // public site), so content runs edge-to-edge.
     <div className="fixed inset-0 overflow-hidden bg-background">
-      <div className="h-full w-full overflow-y-auto overflow-x-hidden">
+      {/* <AppTopbar> listens to this element: the window itself never scrolls. */}
+      <div
+        data-app-scroller
+        className="h-full w-full overflow-y-auto overflow-x-hidden"
+      >
         <QueryProvider>
           {/* Light theme: the page opens near-white and drifts very
               softly into the cream background over the first screen. Dark
@@ -82,11 +86,15 @@ async function AccountTopbar() {
   );
 }
 
-/** Same height and padding as the real bar, so the logo does not move. */
+/**
+ * Same height and padding as the real bar, so the mark does not move. The path
+ * is not known here: on small laptops the panels add the lettering once the
+ * real bar is in.
+ */
 function TopbarFallback() {
   return (
     <div className="fixed inset-x-0 top-0 z-40 flex h-16 items-center px-4 md:px-6 lg:px-8">
-      <Wordmark href="/app" className="shrink-0" />
+      <Wordmark href="/app" className="lg:max-xl:[&>svg]:hidden" />
     </div>
   );
 }
