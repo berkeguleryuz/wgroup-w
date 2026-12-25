@@ -7,7 +7,7 @@ type WordmarkProps = {
   href?: string;
   /** True when sitting on a dark surface — flips the text to the light tone. */
   onDark?: boolean;
-  /** "lg" is for roomy spots such as the footer. */
+  /** "lg" is for roomy spots such as the 404 page. Footers use <FooterLogo>. */
   size?: "md" | "lg";
   className?: string;
 };
