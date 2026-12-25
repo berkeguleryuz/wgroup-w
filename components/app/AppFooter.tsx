@@ -2,28 +2,28 @@ import { useTranslations } from "next-intl";
 
 import { Link } from "@/lib/i18n/navigation";
 import { CopyrightYear } from "@/components/CopyrightYear";
-import { Wordmark } from "@/components/Wordmark";
+import { FooterLogo } from "@/components/FooterLogo";
 
 export function AppFooter() {
   const t = useTranslations();
 
   return (
-    <footer className="border-t border-border/60 bg-muted/40">
+    <footer className="bg-surface-dark text-surface-dark-foreground">
       <div className="grid w-full gap-10 px-4 py-12 md:grid-cols-4 md:px-6 lg:px-8">
         <div className="md:col-span-2">
-          <Wordmark href="/app" size="lg" />
-          <p className="mt-4 max-w-sm text-sm text-muted-foreground">
+          <FooterLogo href="/app" />
+          <p className="mt-4 max-w-sm text-sm text-surface-dark-foreground/70">
             {t("footer.tagline")}
           </p>
         </div>
 
         <div>
           <h3 className="mb-3 text-sm font-semibold">{t("footer.explore")}</h3>
-          <ul className="space-y-2 text-sm text-muted-foreground">
+          <ul className="space-y-2 text-sm text-surface-dark-foreground/70">
             <li>
               <Link
                 href="/app/discover?section=SERIES"
-                className="transition-colors hover:text-foreground"
+                className="transition-colors hover:text-surface-dark-foreground"
               >
                 {t("nav.series")}
               </Link>
@@ -31,7 +31,7 @@ export function AppFooter() {
             <li>
               <Link
                 href="/app/discover?section=MOVIE"
-                className="transition-colors hover:text-foreground"
+                className="transition-colors hover:text-surface-dark-foreground"
               >
                 {t("nav.films")}
               </Link>
@@ -39,7 +39,7 @@ export function AppFooter() {
             <li>
               <Link
                 href="/app/discover?section=TALENT"
-                className="transition-colors hover:text-foreground"
+                className="transition-colors hover:text-surface-dark-foreground"
               >
                 {t("nav.talentManagement")}
               </Link>
@@ -47,7 +47,7 @@ export function AppFooter() {
             <li>
               <Link
                 href="/app/discover"
-                className="transition-colors hover:text-foreground"
+                className="transition-colors hover:text-surface-dark-foreground"
               >
                 {t("nav.discover")}
               </Link>
@@ -57,11 +57,11 @@ export function AppFooter() {
 
         <div>
           <h3 className="mb-3 text-sm font-semibold">{t("footer.account")}</h3>
-          <ul className="space-y-2 text-sm text-muted-foreground">
+          <ul className="space-y-2 text-sm text-surface-dark-foreground/70">
             <li>
               <Link
                 href="/app/account"
-                className="transition-colors hover:text-foreground"
+                className="transition-colors hover:text-surface-dark-foreground"
               >
                 {t("nav.settings")}
               </Link>
@@ -69,7 +69,7 @@ export function AppFooter() {
             <li>
               <Link
                 href="/app/account/subscription"
-                className="transition-colors hover:text-foreground"
+                className="transition-colors hover:text-surface-dark-foreground"
               >
                 {t("nav.subscription")}
               </Link>
@@ -77,7 +77,7 @@ export function AppFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-border/60 px-6 py-4 text-center text-xs text-muted-foreground">
+      <div className="border-t border-surface-dark-foreground/15 px-6 py-4 text-center text-xs text-surface-dark-foreground/70">
         © <CopyrightYear /> {t("common.appName")}
       </div>
     </footer>

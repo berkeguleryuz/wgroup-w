@@ -37,3 +37,19 @@ test("unknown addresses reach our own 404 page", () => {
     /openGraph: \{[^}]*\burl:/,
   );
 });
+
+test("both footers show the delivered logo file on a dark surface", () => {
+  assert.match(
+    read("components/FooterLogo.tsx"),
+    /src="\/BusyFlix\.com-Seffaf\.svg"/,
+  );
+  // The lettering in the file is white.
+  for (const path of [
+    "components/app/AppFooter.tsx",
+    "components/marketing/MarketingFooter.tsx",
+  ]) {
+    const footer = read(path);
+    assert.match(footer, /<FooterLogo /, path);
+    assert.match(footer, /<footer className="[^"]*bg-surface-dark /, path);
+  }
+});
